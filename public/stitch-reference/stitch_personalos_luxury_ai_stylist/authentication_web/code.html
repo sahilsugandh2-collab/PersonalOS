@@ -1,0 +1,237 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Authentication — PersonalOS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#F5F5F5',
+        'on-primary': '#080808',
+        'secondary': '#202020',
+        'on-secondary': '#F5F5F5',
+        'accent': '#C5A46D',
+        'on-accent': '#080808',
+        'surface': '#080808',
+        'on-surface': '#F5F5F5',
+        'surface-secondary': '#101010',
+        'on-surface-secondary': '#F5F5F5',
+        'surface-card': '#171717',
+        'on-surface-card': '#F5F5F5',
+        'surface-elevated': '#202020',
+        'on-surface-elevated': '#F5F5F5',
+        'border-primary': '#292929',
+        'border-secondary': '#383838',
+        'text-secondary': '#A1A1A1',
+        'text-muted': '#707070',
+        'success': '#8AA88A',
+        'on-success': '#080808',
+        'warning': '#D6AD70',
+        'on-warning': '#080808',
+        'error': '#C87878',
+        'on-error': '#080808',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-editorial': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-editorial-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-overline': ['11px', { lineHeight: '16px', letterSpacing: '1.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@500;600;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12 bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left: Editorial Fashion Photograph -->
+    <div class="hidden lg:block lg:col-span-6 relative bg-surface-secondary border-r border-border-primary">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDXlaojraz_GRMyjlKukB61TWnpClVf_150rKbXhdK9-VdrwFUb8dOXqAmBNIxuiO2loRctGSVq777ind03qMsro7rwR5ygB0JfJ5NYfFH_jFByY-8ubOYX22b-xVSJcLMSUUMsh1yHk-yocZrXfyJpn1DrUOWgT1T77tj_4WpipVaCON9QQAm-n4y5uqZnniz1OgUARyjOzVaO1GD0DEQqabnk715L2bYxBsQkHcpMQiTAlHWUflg6QONnF1itEc77" alt="PersonalOS Editorial Fashion Portrait" class="w-full h-full min-h-[1024px] object-cover" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-gutter-xl bg-surface-secondary border-t border-border-primary">
+        <span class="font-headline text-headline-sm tracking-widest text-on-surface block" data-design-text-token="headline-sm">PERSONALOS</span>
+        <span class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Your Style. Your Routine. Your Evolution.</span>
+      </div>
+    </div>
+
+    <!-- Right: Minimal Authentication Form -->
+    <main class="lg:col-span-6 flex items-center justify-center p-gutter-xl">
+      <div class="w-full max-w-[420px] flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-overline uppercase text-accent" data-design-text-token="label-overline">ATELIER ACCESS</span>
+          <h1 id="auth-heading" class="font-display text-display-editorial text-on-surface" data-design-text-token="display-editorial">Welcome back</h1>
+          <p id="auth-sub" class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Sign in to your private styling and lifestyle workspace.</p>
+        </div>
+
+        <!-- Mode Tabs: Login / Sign up / Forgot Password -->
+        <div class="grid grid-cols-3 gap-gutter-xs p-gutter-xs rounded-md bg-surface-secondary border border-border-primary">
+          <button type="button" data-mode="login" class="auth-tab h-9 rounded-sm bg-surface-elevated text-on-surface font-label text-label-md"><span data-design-text-token="label-md">Login</span></button>
+          <button type="button" data-mode="signup" class="auth-tab h-9 rounded-sm text-text-secondary font-label text-label-md"><span data-design-text-token="label-md">Sign up</span></button>
+          <button type="button" data-mode="forgot" class="auth-tab h-9 rounded-sm text-text-secondary font-label text-label-md"><span data-design-text-token="label-md">Recovery</span></button>
+        </div>
+
+        <!-- Google Auth -->
+        <button type="button" class="h-11 px-gutter-md rounded-md bg-surface-card border border-border-primary text-on-surface font-label text-label-lg flex items-center justify-center gap-gutter-sm hover:border-border-secondary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">passkey</span>
+          <span data-design-text-token="label-lg">Continue with Google</span>
+        </button>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="flex-1 h-px bg-border-primary"></div>
+          <span class="font-label text-label-md text-text-secondary" data-design-text-token="label-md">or with email</span>
+          <div class="flex-1 h-px bg-border-primary"></div>
+        </div>
+
+        <!-- Email Form -->
+        <form id="auth-form" class="flex flex-col gap-gutter-md">
+          <label id="name-field" class="hidden flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-text-secondary" data-design-text-token="label-md">Full name</span>
+            <input type="text" placeholder="Arjun Mehta" class="h-11 px-gutter-md rounded-md bg-surface-secondary text-on-surface border border-border-primary font-body text-body-md placeholder:text-text-muted focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-text-secondary" data-design-text-token="label-md">Email address</span>
+            <input type="email" placeholder="arjun@atelier.in" class="h-11 px-gutter-md rounded-md bg-surface-secondary text-on-surface border border-border-primary font-body text-body-md placeholder:text-text-muted focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent">
+          </label>
+
+          <label id="password-field" class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-text-secondary" data-design-text-token="label-md">Password</span>
+              <button type="button" id="forgot-link" class="font-label text-label-md text-accent hover:underline"><span data-design-text-token="label-md">Forgot password?</span></button>
+            </div>
+            <input type="password" placeholder="Enter your password" class="h-11 px-gutter-md rounded-md bg-surface-secondary text-on-surface border border-border-primary font-body text-body-md placeholder:text-text-muted focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent">
+          </label>
+
+          <button type="submit" id="auth-submit" class="h-11 mt-gutter-xs rounded-md bg-primary text-on-primary font-label text-label-lg hover:opacity-90">
+            <span data-design-text-token="label-lg">Sign in</span>
+          </button>
+          <p id="recovery-msg" class="hidden font-body text-body-sm text-success" data-design-text-token="body-sm">Password recovery link sent to your email.</p>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.auth-tab');
+      var heading = document.getElementById('auth-heading');
+      var nameField = document.getElementById('name-field');
+      var passField = document.getElementById('password-field');
+      var submitBtn = document.getElementById('auth-submit');
+      var recoveryMsg = document.getElementById('recovery-msg');
+
+      function setMode(mode) {
+        tabs.forEach(function (t) {
+          var active = t.getAttribute('data-mode') === mode;
+          t.className = active
+            ? 'auth-tab h-9 rounded-sm bg-surface-elevated text-on-surface font-label text-label-md'
+            : 'auth-tab h-9 rounded-sm text-text-secondary font-label text-label-md';
+        });
+        if (recoveryMsg) recoveryMsg.classList.add('hidden');
+        if (mode === 'login') {
+          heading.textContent = 'Welcome back';
+          nameField.classList.add('hidden');
+          nameField.classList.remove('flex');
+          passField.classList.remove('hidden');
+          passField.classList.add('flex');
+          submitBtn.querySelector('span').textContent = 'Sign in';
+        } else if (mode === 'signup') {
+          heading.textContent = 'Create your atelier';
+          nameField.classList.remove('hidden');
+          nameField.classList.add('flex');
+          passField.classList.remove('hidden');
+          passField.classList.add('flex');
+          submitBtn.querySelector('span').textContent = 'Create Account';
+        } else {
+          heading.textContent = 'Reset password';
+          nameField.classList.add('hidden');
+          nameField.classList.remove('flex');
+          passField.classList.add('hidden');
+          passField.classList.remove('flex');
+          submitBtn.querySelector('span').textContent = 'Send Recovery Link';
+        }
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          setMode(tab.getAttribute('data-mode'));
+        });
+      });
+      var forgotLink = document.getElementById('forgot-link');
+      if (forgotLink) {
+        forgotLink.addEventListener('click', function () { setMode('forgot'); });
+      }
+      var form = document.getElementById('auth-form');
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (submitBtn.textContent.trim() === 'Send Recovery Link') {
+            recoveryMsg.classList.remove('hidden');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
