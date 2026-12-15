@@ -1,0 +1,335 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help &amp; Support — PersonalOS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#F5F5F5',
+        'on-primary': '#080808',
+        'secondary': '#202020',
+        'on-secondary': '#F5F5F5',
+        'accent': '#C5A46D',
+        'on-accent': '#080808',
+        'surface': '#080808',
+        'on-surface': '#F5F5F5',
+        'surface-secondary': '#101010',
+        'on-surface-secondary': '#F5F5F5',
+        'surface-card': '#171717',
+        'on-surface-card': '#F5F5F5',
+        'surface-elevated': '#202020',
+        'on-surface-elevated': '#F5F5F5',
+        'border-primary': '#292929',
+        'border-secondary': '#383838',
+        'text-secondary': '#A1A1A1',
+        'text-muted': '#707070',
+        'success': '#8AA88A',
+        'on-success': '#080808',
+        'warning': '#D6AD70',
+        'on-warning': '#080808',
+        'error': '#C87878',
+        'on-error': '#080808',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-editorial': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-editorial-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-overline': ['11px', { lineHeight: '16px', letterSpacing: '1.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@500;600;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="w-[250px] shrink-0 min-h-[1024px] bg-surface-secondary border-r border-border-primary flex flex-col justify-between py-gutter-lg px-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="px-gutter-sm flex flex-col gap-gutter-xs">
+          <span class="font-headline text-headline-sm tracking-widest text-on-surface" data-design-text-token="headline-sm">PERSONALOS</span>
+          <span class="font-label text-label-overline uppercase text-accent" data-design-text-token="label-overline">YOUR PERSONAL AI</span>
+        </div>
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-label text-label-overline uppercase text-text-secondary" data-design-text-token="label-overline">OVERVIEW</span>
+            <a href="#dashboard" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">space_dashboard</span><span class="font-label text-label-lg" data-design-text-token="label-lg">Dashboard</span></a>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-label text-label-overline uppercase text-text-secondary" data-design-text-token="label-overline">STYLE</span>
+            <a href="#ai-stylist" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span><span class="font-label text-label-lg" data-design-text-token="label-lg">AI Stylist</span></a>
+            <a href="#wardrobe" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">checkroom</span><span class="font-label text-label-lg" data-design-text-token="label-lg">My Wardrobe</span></a>
+            <a href="#outfit-planner" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_today</span><span class="font-label text-label-lg" data-design-text-token="label-lg">Outfit Planner</span></a>
+            <a href="#colour-analysis" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">palette</span><span class="font-label text-label-lg" data-design-text-token="label-lg">Colour Analysis</span></a>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-label text-label-overline uppercase text-text-secondary" data-design-text-token="label-overline">GROOMING</span>
+            <a href="#hair-beard" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">face</span><span class="font-label text-label-lg" data-design-text-token="label-lg">Hair &amp; Beard</span></a>
+            <a href="#skincare" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">water_drop</span><span class="font-label text-label-lg" data-design-text-token="label-lg">Skincare</span></a>
+            <a href="#haircare" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">spa</span><span class="font-label text-label-lg" data-design-text-token="label-lg">Haircare</span></a>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-label text-label-overline uppercase text-text-secondary" data-design-text-token="label-overline">LIFESTYLE</span>
+            <a href="#fitness" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">fitness_center</span><span class="font-label text-label-lg" data-design-text-token="label-lg">Fitness</span></a>
+            <a href="#shopping" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span><span class="font-label text-label-lg" data-design-text-token="label-lg">Shopping</span></a>
+            <a href="#progress" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span><span class="font-label text-label-lg" data-design-text-token="label-lg">Progress Tracker</span></a>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-label text-label-overline uppercase text-text-secondary" data-design-text-token="label-overline">INTELLIGENCE</span>
+            <a href="#ai-assistant" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat_bubble_outline</span><span class="font-label text-label-lg" data-design-text-token="label-lg">AI Assistant</span></a>
+          </div>
+        </nav>
+      </div>
+      <div class="flex flex-col gap-gutter-xs pt-gutter-md border-t border-border-primary">
+        <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span><span class="font-label text-label-lg" data-design-text-token="label-lg">Settings</span></a>
+        <a href="#help" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm bg-surface-elevated text-on-surface"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-accent" aria-hidden="true">help_outline</span><span class="font-label text-label-lg" data-design-text-token="label-lg">Help</span></span><span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span></a>
+        <a href="#profile" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm mt-gutter-xs rounded-md bg-surface-card border border-border-primary">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCpgMX5lk3gPoeZ0wt4RClpnI8p2Iwjd2m42ScM1O-AGRmog-JY9oyhzT0210LI1mQz6EzoTEel80wY2Bh41HxRpE9QlvXDP13YZ_RRKUDUZk5z5dgblmCinrf45ErDhCanbc_YhcMSybU3EtN6XxR_WWSMd_tkaDu2n62KRVwHdcgywiwWFrddPoF7Pd6gE_dpzjKywmdJ9mXPctvLdtdBrwKr2Cu5mXj3JgPIF87xWAVYbw9x" alt="Arjun Mehta" class="w-8 h-8 rounded-full object-cover shrink-0">
+          <div class="flex flex-col"><span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Arjun Mehta</span><span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Atelier Member</span></div>
+        </a>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-16 px-page-margin border-b border-border-primary bg-surface flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+        <span class="font-label text-label-md text-text-secondary tabular-nums" data-design-text-token="label-md">Tue, Dec 15 · Mumbai · 24°C Clear</span>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" aria-label="Search wardrobe and looks" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card text-on-surface-card border border-border-primary"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span></button>
+          <button type="button" class="inline-flex items-center justify-center gap-gutter-sm h-10 px-gutter-md rounded-md bg-secondary text-on-secondary border border-border-primary font-label text-label-lg"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span><span data-design-text-token="label-lg">Add Item</span></button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-page-margin flex flex-col gap-gutter-xl max-w-[960px] w-full mx-auto">
+        <!-- Editorial Header + Search -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-overline uppercase text-accent" data-design-text-token="label-overline">ATELIER CONCIERGE</span>
+            <h1 class="font-display text-display-editorial text-on-surface" data-design-text-token="display-editorial">Help &amp; Support</h1>
+            <p class="font-body text-body-md text-text-secondary max-w-prose text-pretty" data-design-text-token="body-md">Guides for your digital wardrobe, colour calibration, and private concierge assistance.</p>
+          </div>
+          <label class="relative flex items-center">
+            <span class="material-symbols-outlined text-[18px] text-text-secondary absolute left-gutter-md pointer-events-none" aria-hidden="true">search</span>
+            <input id="help-search" type="search" placeholder="Search wardrobe indexing, Deep Autumn palette, or billing..." class="w-full h-11 pl-11 pr-gutter-md rounded-md bg-surface-card text-on-surface border border-border-primary font-body text-body-md placeholder:text-text-secondary focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent">
+          </label>
+        </section>
+
+        <!-- Support Topic Pillars -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+          <div class="bg-surface-card border border-border-primary rounded-lg p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <span class="material-symbols-outlined text-[20px] text-accent" aria-hidden="true">checkroom</span>
+            <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Wardrobe &amp; Stylist</h2>
+            <p class="font-body text-body-sm text-text-secondary text-pretty" data-design-text-token="body-sm">Garment tagging, fabric care notes, and weather-aware outfit rules.</p>
+          </div>
+          <div class="bg-surface-card border border-border-primary rounded-lg p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <span class="material-symbols-outlined text-[20px] text-accent" aria-hidden="true">palette</span>
+            <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Colour &amp; Grooming</h2>
+            <p class="font-body text-body-sm text-text-secondary text-pretty" data-design-text-token="body-sm">Undertone lighting setup, beard previews, and AM/PM routine reminders.</p>
+          </div>
+          <div class="bg-surface-card border border-border-primary rounded-lg p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <span class="material-symbols-outlined text-[20px] text-accent" aria-hidden="true">lock</span>
+            <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Privacy &amp; Atelier Pro</h2>
+            <p class="font-body text-body-sm text-text-secondary text-pretty" data-design-text-token="body-sm">Encrypted portrait storage, billing cycles, and account data export.</p>
+          </div>
+        </section>
+
+        <!-- Frequently Asked Questions -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="flex items-baseline justify-between gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Frequently Asked Questions</h2>
+            <span id="faq-count" class="font-label text-label-md text-text-secondary tabular-nums" data-design-text-token="label-md">5 guides</span>
+          </div>
+          <div id="faq-list" class="flex flex-col gap-gutter-sm">
+            <div class="faq-item bg-surface-card border border-border-primary rounded-lg overflow-hidden" data-keywords="wardrobe photo garment background tagging">
+              <button type="button" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left">
+                <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">How do I get the cleanest garment cutouts when adding clothes?</span>
+                <span class="material-symbols-outlined text-[20px] text-text-secondary transition-transform" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="faq-panel px-gutter-lg pb-gutter-md">
+                <p class="font-body text-body-sm text-text-secondary text-pretty" data-design-text-token="body-sm">Hang or lay each piece flat against a plain surface in indirect daylight. PersonalOS isolates the silhouette and infers fabric weight, season, and formality automatically.</p>
+              </div>
+            </div>
+
+            <div class="faq-item bg-surface-card border border-border-primary rounded-lg overflow-hidden" data-keywords="colour color deep autumn analysis lighting portrait">
+              <button type="button" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left">
+                <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Why did my Personal Colour Analysis recommend Deep Autumn?</span>
+                <span class="material-symbols-outlined text-[20px] text-text-secondary transition-transform" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="faq-panel px-gutter-lg pb-gutter-md" hidden>
+                <p class="font-body text-body-sm text-text-secondary text-pretty" data-design-text-token="body-sm">Your calibration measured warm-neutral skin undertones and high contrast between hair and iris. You can re-run a calibration anytime in Colour Analysis under natural window light.</p>
+              </div>
+            </div>
+
+            <div class="faq-item bg-surface-card border border-border-primary rounded-lg overflow-hidden" data-keywords="ai stylist weather mumbai outfit planner">
+              <button type="button" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left">
+                <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">How does AI Stylist adapt looks to local weather?</span>
+                <span class="material-symbols-outlined text-[20px] text-text-secondary transition-transform" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="faq-panel px-gutter-lg pb-gutter-md" hidden>
+                <p class="font-body text-body-sm text-text-secondary text-pretty" data-design-text-token="body-sm">Each morning, PersonalOS checks your city temperature and humidity to prioritise breathable linens or layered tailoring from pieces you already own.</p>
+              </div>
+            </div>
+
+            <div class="faq-item bg-surface-card border border-border-primary rounded-lg overflow-hidden" data-keywords="privacy encrypted photos skincare progress delete">
+              <button type="button" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left">
+                <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Who can view my grooming and progress photos?</span>
+                <span class="material-symbols-outlined text-[20px] text-text-secondary transition-transform" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="faq-panel px-gutter-lg pb-gutter-md" hidden>
+                <p class="font-body text-body-sm text-text-secondary text-pretty" data-design-text-token="body-sm">Only you. All analysis and progress photos are encrypted at rest and never used for external model training. You can purge individual photos anytime under Settings.</p>
+              </div>
+            </div>
+
+            <div class="faq-item bg-surface-card border border-border-primary rounded-lg overflow-hidden" data-keywords="atelier pro subscription billing cancel plan">
+              <button type="button" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left">
+                <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">How do I pause or manage my Atelier Pro membership?</span>
+                <span class="material-symbols-outlined text-[20px] text-text-secondary transition-transform" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="faq-panel px-gutter-lg pb-gutter-md" hidden>
+                <p class="font-body text-body-sm text-text-secondary text-pretty" data-design-text-token="body-sm">Open Profile &amp; Settings and select Subscription to pause renewals or switch plans. Your digitised wardrobe remains accessible even if you step down.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Direct Concierge Contact -->
+        <section class="bg-surface-card border border-border-primary rounded-lg p-gutter-lg grid grid-cols-1 md:grid-cols-5 gap-gutter-lg items-start">
+          <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-overline uppercase text-accent" data-design-text-token="label-overline">DIRECT SUPPORT</span>
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Message Atelier Concierge</h2>
+            <p class="font-body text-body-sm text-text-secondary text-pretty" data-design-text-token="body-sm">Need help with wardrobe sizing, colour calibration, or your account? Our specialists reply directly to arjun@atelier.in.</p>
+            <div class="pt-gutter-sm flex items-center gap-gutter-sm text-text-secondary">
+              <span class="material-symbols-outlined text-[18px] text-accent" aria-hidden="true">support_agent</span>
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Typical reply under 4 hours</span>
+            </div>
+          </div>
+
+          <form id="concierge-form" class="md:col-span-3 flex flex-col gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-text-secondary" data-design-text-token="label-md">Topic</span>
+              <select class="h-11 px-gutter-md rounded-md bg-surface-secondary text-on-surface border border-border-primary font-body text-body-md focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent">
+                <option>Wardrobe &amp; AI Stylist</option>
+                <option>Colour &amp; Grooming Calibration</option>
+                <option>Atelier Pro Billing</option>
+                <option>Privacy &amp; Data Request</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-text-secondary" data-design-text-token="label-md">How can we help?</span>
+              <textarea rows="3" placeholder="Describe what you need assistance with..." class="p-gutter-md rounded-md bg-surface-secondary text-on-surface border border-border-primary font-body text-body-md placeholder:text-text-secondary focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent"></textarea>
+            </label>
+            <div class="flex items-center justify-between gap-gutter-md">
+              <span id="concierge-status" class="font-label text-label-md text-success" data-design-text-token="label-md" hidden>Request received. We will reply shortly.</span>
+              <button type="submit" class="ml-auto h-11 px-gutter-lg rounded-md bg-primary text-on-primary font-label text-label-lg inline-flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+                <span data-design-text-token="label-lg">Send Request</span>
+              </button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const triggers = document.querySelectorAll('.faq-trigger');
+      triggers.forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          const item = trigger.closest('.faq-item');
+          const panel = item.querySelector('.faq-panel');
+          const icon = trigger.querySelector('.material-symbols-outlined');
+          const isHidden = panel.hidden;
+          panel.hidden = !isHidden;
+          icon.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+        });
+      });
+
+      const searchInput = document.getElementById('help-search');
+      const faqItems = document.querySelectorAll('.faq-item');
+      const faqCount = document.getElementById('faq-count');
+
+      searchInput.addEventListener('input', function () {
+        const q = searchInput.value.trim().toLowerCase();
+        let visible = 0;
+        faqItems.forEach(function (item) {
+          const text = (item.textContent + ' ' + (item.getAttribute('data-keywords') || '')).toLowerCase();
+          const match = !q || text.includes(q);
+          item.hidden = !match;
+          if (match) visible++;
+        });
+        faqCount.textContent = visible + (visible === 1 ? ' guide' : ' guides');
+      });
+
+      const form = document.getElementById('concierge-form');
+      const status = document.getElementById('concierge-status');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        status.hidden = false;
+      });
+    })();
+  </script>
+
+
+
+</body></html>
