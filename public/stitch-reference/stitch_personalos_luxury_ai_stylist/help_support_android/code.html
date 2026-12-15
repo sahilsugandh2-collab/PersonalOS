@@ -134,7 +134,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <span class="material-symbols-outlined text-[22px] text-accent shrink-0" aria-hidden="true">support_agent</span>
         </div>
-        <button id="concierge-btn-mobile" type="button" class="h-11 rounded-md bg-primary text-on-primary font-label text-label-lg flex items-center justify-center gap-gutter-sm">
+        <button id="concierge-btn-mobile" type="button" class="h-11 rounded-md bg-primary text-on-primary font-label text-label-lg flex items-center justify-center gap-gutter-sm" data-pos-action="open-functional">
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
           <span data-design-text-token="label-lg">Message Concierge</span>
         </button>
@@ -146,7 +146,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Quick Guides</h2>
         <div class="flex flex-col gap-gutter-sm">
           <div class="faq-item-mobile bg-surface-card border border-border-primary rounded-lg overflow-hidden">
-            <button type="button" class="faq-trigger-mobile w-full p-gutter-md flex items-center justify-between gap-gutter-sm text-left">
+            <button type="button" class="faq-trigger-mobile w-full p-gutter-md flex items-center justify-between gap-gutter-sm text-left" data-pos-action="open-functional">
               <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Clean garment cutouts</span>
               <span class="material-symbols-outlined text-[18px] text-text-secondary transition-transform" aria-hidden="true">expand_more</span>
             </button>
@@ -156,7 +156,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <div class="faq-item-mobile bg-surface-card border border-border-primary rounded-lg overflow-hidden">
-            <button type="button" class="faq-trigger-mobile w-full p-gutter-md flex items-center justify-between gap-gutter-sm text-left">
+            <button type="button" class="faq-trigger-mobile w-full p-gutter-md flex items-center justify-between gap-gutter-sm text-left" data-pos-action="open-functional">
               <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Recalibrate colour palette</span>
               <span class="material-symbols-outlined text-[18px] text-text-secondary transition-transform" aria-hidden="true">expand_more</span>
             </button>
@@ -166,7 +166,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <div class="faq-item-mobile bg-surface-card border border-border-primary rounded-lg overflow-hidden">
-            <button type="button" class="faq-trigger-mobile w-full p-gutter-md flex items-center justify-between gap-gutter-sm text-left">
+            <button type="button" class="faq-trigger-mobile w-full p-gutter-md flex items-center justify-between gap-gutter-sm text-left" data-pos-action="open-functional">
               <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Encrypted photo privacy</span>
               <span class="material-symbols-outlined text-[18px] text-text-secondary transition-transform" aria-hidden="true">expand_more</span>
             </button>
@@ -176,7 +176,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <div class="faq-item-mobile bg-surface-card border border-border-primary rounded-lg overflow-hidden">
-            <button type="button" class="faq-trigger-mobile w-full p-gutter-md flex items-center justify-between gap-gutter-sm text-left">
+            <button type="button" class="faq-trigger-mobile w-full p-gutter-md flex items-center justify-between gap-gutter-sm text-left" data-pos-action="open-functional">
               <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Manage Atelier Pro plan</span>
               <span class="material-symbols-outlined text-[18px] text-text-secondary transition-transform" aria-hidden="true">expand_more</span>
             </button>
@@ -194,11 +194,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </main>
 
     <nav aria-label="Mobile Navigation" class="fixed bottom-0 inset-x-0 z-30 bg-surface-secondary border-t border-border-primary px-gutter-sm py-gutter-sm grid grid-cols-5">
-      <a href="#home" class="flex flex-col items-center justify-center gap-gutter-xs text-text-secondary"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span><span class="font-label text-label-md" data-design-text-token="label-md">Home</span></a>
-      <a href="#wardrobe" class="flex flex-col items-center justify-center gap-gutter-xs text-text-secondary"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">checkroom</span><span class="font-label text-label-md" data-design-text-token="label-md">Wardrobe</span></a>
-      <a href="#stylist" class="flex flex-col items-center justify-center gap-gutter-xs text-text-secondary"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span><span class="font-label text-label-md" data-design-text-token="label-md">Stylist</span></a>
-      <a href="#grooming" class="flex flex-col items-center justify-center gap-gutter-xs text-text-secondary"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">spa</span><span class="font-label text-label-md" data-design-text-token="label-md">Grooming</span></a>
-      <a href="#profile" class="flex flex-col items-center justify-center gap-gutter-xs text-accent"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span><span class="font-label text-label-md" data-design-text-token="label-md">Profile</span></a>
+      <a href="#home" class="flex flex-col items-center justify-center gap-gutter-xs text-text-secondary" data-pos-action="open-functional"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span><span class="font-label text-label-md" data-design-text-token="label-md">Home</span></a>
+      <a href="#wardrobe" class="flex flex-col items-center justify-center gap-gutter-xs text-text-secondary" data-pos-route="wardrobe"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">checkroom</span><span class="font-label text-label-md" data-design-text-token="label-md">Wardrobe</span></a>
+      <a href="#stylist" class="flex flex-col items-center justify-center gap-gutter-xs text-text-secondary" data-pos-action="open-functional"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span><span class="font-label text-label-md" data-design-text-token="label-md">Stylist</span></a>
+      <a href="#grooming" class="flex flex-col items-center justify-center gap-gutter-xs text-text-secondary" data-pos-action="open-functional"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">spa</span><span class="font-label text-label-md" data-design-text-token="label-md">Grooming</span></a>
+      <a href="#profile" class="flex flex-col items-center justify-center gap-gutter-xs text-accent" data-pos-action="open-functional"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span><span class="font-label text-label-md" data-design-text-token="label-md">Profile</span></a>
     </nav>
   </div>
 

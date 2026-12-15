@@ -207,12 +207,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
 
       <div class="grid grid-cols-3 gap-gutter-xs p-gutter-xs rounded-md bg-surface border border-border-primary" role="tablist" aria-label="Authentication mode">
-        <button type="button" data-auth-tab="login" class="h-9 rounded-sm bg-surface-elevated text-on-surface font-label text-label-md transition-colors" data-design-text-token="label-md">Login</button>
-        <button type="button" data-auth-tab="signup" class="h-9 rounded-sm text-text-secondary font-label text-label-md transition-colors" data-design-text-token="label-md">Sign up</button>
-        <button type="button" data-auth-tab="recovery" class="h-9 rounded-sm text-text-secondary font-label text-label-md transition-colors" data-design-text-token="label-md">Recovery</button>
+        <button type="button" data-auth-tab="login" class="h-9 rounded-sm bg-surface-elevated text-on-surface font-label text-label-md transition-colors" data-design-text-token="label-md" data-pos-action="open-functional">Login</button>
+        <button type="button" data-auth-tab="signup" class="h-9 rounded-sm text-text-secondary font-label text-label-md transition-colors" data-design-text-token="label-md" data-pos-action="open-functional">Sign up</button>
+        <button type="button" data-auth-tab="recovery" class="h-9 rounded-sm text-text-secondary font-label text-label-md transition-colors" data-design-text-token="label-md" data-pos-action="open-functional">Recovery</button>
       </div>
 
-      <button type="button" class="h-11 rounded-md bg-surface-card border border-border-primary text-on-surface font-label text-label-lg flex items-center justify-center gap-gutter-sm">
+      <button type="button" class="h-11 rounded-md bg-surface-card border border-border-primary text-on-surface font-label text-label-lg flex items-center justify-center gap-gutter-sm" data-pos-action="open-functional">
         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">passkey</span>
         <span data-design-text-token="label-lg">Continue with Google</span>
       </button>
@@ -235,7 +235,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <input type="password" placeholder="Enter password" class="h-11 px-gutter-md rounded-md bg-surface text-on-surface border border-border-primary font-body text-body-md placeholder:text-text-muted focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent">
         </label>
-        <button type="submit" class="h-12 rounded-md bg-primary text-on-primary font-label text-label-lg"><span id="auth-submit-label" data-design-text-token="label-lg">Sign in</span></button>
+        <button type="submit" class="h-12 rounded-md bg-primary text-on-primary font-label text-label-lg" data-pos-action="open-functional"><span id="auth-submit-label" data-design-text-token="label-lg">Sign in</span></button>
       </form>
     </section>
 

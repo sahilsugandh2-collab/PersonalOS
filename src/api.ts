@@ -29,6 +29,8 @@ export type ProfileRow = {
   hair_type: string | null
   style_preferences: string[]
   updated_at: string
+  onboarding_completed_at: string | null
+  last_seen_release_id: string | null
 }
 
 export function profileFromRow(row: ProfileRow | null) {
@@ -56,4 +58,3 @@ export function profileToRow(profile: { name: string; height: string; weight: st
     style_preferences: profile.stylePreferences,
   }
 }
-

@@ -24,5 +24,5 @@ export const recommendationRequestSchema = z.object({
   occasion: z.string().trim().min(1).max(60),
   style: z.string().trim().min(1).max(60),
   brief: z.string().trim().max(700).default(''),
+  personalization: z.boolean().default(true),
 }).strict()
-

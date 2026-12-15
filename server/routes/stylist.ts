@@ -1,8 +1,7 @@
-import { openai } from '@ai-sdk/openai'
-import { generateText, Output } from 'ai'
 import { Router } from 'express'
 import { rateLimit } from 'express-rate-limit'
 import { z } from 'zod'
+import { generateAiObject, getActiveAiProvider } from '../ai.js'
 import { requireUser, sendDbError, userRequest } from '../supabase.js'
 import { recommendationRequestSchema } from '../validation.js'
 
@@ -29,7 +28,7 @@ const recommendationSchema = z.object({
 stylistRouter.post('/recommendation', async (req, res) => {
   const request = recommendationRequestSchema.safeParse(req.body)
   if (!request.success) return res.status(400).json({ error: 'Tell us about your occasion and style direction.' })
-  if (!process.env.OPENAI_API_KEY) return res.status(503).json({ error: 'AI styling is not configured yet. Add OPENAI_API_KEY to the server environment.' })
+  if (!getActiveAiProvider()) return res.status(503).json({ error: 'AI styling is not configured yet. Add GEMINI_API_KEY or OPENAI_API_KEY to the server environment.' })
   const { user, supabase } = userRequest(req)
   const [{ data: profile, error: profileError }, { data: wardrobe, error: wardrobeError }] = await Promise.all([
     supabase.from('profiles').select('display_name,height_cm,weight_kg,skin_type,hair_type,style_preferences').maybeSingle(),
@@ -39,15 +38,14 @@ stylistRouter.post('/recommendation', async (req, res) => {
   if (wardrobeError) return sendDbError(res, wardrobeError)
 
   try {
-    const { output } = await generateText({
-      model: openai(process.env.OPENAI_MODEL || 'gpt-5'),
-      output: Output.object({ schema: recommendationSchema }),
+    const output = await generateAiObject({
+      schema: recommendationSchema,
       system: 'You are a kind, practical personal stylist for adults in India. Suggest wearable outfits for the stated occasion and honor the user’s brief. Start with the user’s own closet. Select only item IDs in the supplied wardrobe, and use each ID exactly as given. If the wardrobe has gaps, name them plainly. Optional appearance and measurement details are self-reported; never infer body shape, health, skin condition, or hair condition; never shame, diagnose, or recommend changing the person. Use those details only when relevant to fit, comfort, palette, or styling, and keep guidance respectful and optional. Shopping categories are ideas for the verified catalog only. Never invent brands, products, prices, links, or availability. Return concise, specific advice.',
       prompt: JSON.stringify({
         occasion: request.data.occasion,
         style: request.data.style,
         userBrief: request.data.brief,
-        selfReportedProfile: profile ?? {},
+        selfReportedProfile: request.data.personalization ? (profile ?? {}) : {},
         wardrobe: wardrobe ?? [],
       }),
       maxOutputTokens: 900,
@@ -66,4 +64,3 @@ stylistRouter.post('/recommendation', async (req, res) => {
     return res.status(502).json({ error: 'The stylist is having trouble right now. Please try again shortly.' })
   }
 })
-

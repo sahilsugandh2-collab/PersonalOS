@@ -34,4 +34,3 @@ looksRouter.delete('/:id', async (req, res) => {
   if (!count) return res.status(404).json({ error: 'Saved look not found.' })
   return res.status(204).end()
 })
-

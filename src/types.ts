@@ -32,4 +32,3 @@ export type SavedOutfit = {
   explanation: string
   createdAt: number
 }
-

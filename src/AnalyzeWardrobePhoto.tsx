@@ -18,4 +18,3 @@ export function AnalyzeWardrobePhoto({image,session,onDetails}:Props){
  }
  return <div className="ai-suggest-row"><button type="button" className="button button-outline" onClick={()=>void analyze()} disabled={busy}>{busy?'Reading the clothing…':'✳ Suggest details with AI'}</button><small>Review the suggestion before adding the piece.</small>{error&&<span>{error}</span>}</div>
 }
-
