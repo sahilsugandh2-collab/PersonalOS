@@ -65,11 +65,22 @@ create table if not exists public.product_catalog (
 );
 create index if not exists product_catalog_verified_idx on public.product_catalog(category, verified_at desc) where active;
 
+create table if not exists public.workspace_records (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  kind text not null check (kind in ('routine','fitness','progress','colour','hair','skin','haircare','settings')),
+  data jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists workspace_records_user_kind_idx on public.workspace_records(user_id, kind, updated_at desc);
+
 alter table public.profiles enable row level security;
 alter table public.profile_checkins enable row level security;
 alter table public.wardrobe_items enable row level security;
 alter table public.saved_looks enable row level security;
 alter table public.product_catalog enable row level security;
+alter table public.workspace_records enable row level security;
 
 drop policy if exists "profiles select own" on public.profiles;
 create policy "profiles select own" on public.profiles for select to authenticated using ((select auth.uid()) = user_id);
@@ -109,6 +120,13 @@ grant select, insert, delete on public.saved_looks to authenticated;
 grant select on public.product_catalog to authenticated;
 revoke all on public.product_catalog from anon, authenticated;
 grant select on public.product_catalog to authenticated;
+grant select, insert, delete on public.workspace_records to authenticated;
+drop policy if exists "workspace records select own" on public.workspace_records;
+create policy "workspace records select own" on public.workspace_records for select to authenticated using ((select auth.uid()) = user_id);
+drop policy if exists "workspace records insert own" on public.workspace_records;
+create policy "workspace records insert own" on public.workspace_records for insert to authenticated with check ((select auth.uid()) = user_id);
+drop policy if exists "workspace records delete own" on public.workspace_records;
+create policy "workspace records delete own" on public.workspace_records for delete to authenticated using ((select auth.uid()) = user_id);
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('wardrobe', 'wardrobe', false, 5242880, array['image/jpeg','image/png','image/webp'])
