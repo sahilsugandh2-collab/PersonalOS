@@ -73,4 +73,3 @@ export function MarketingLanding({ onStart, onSignIn }: Props) {
     </div>
   )
 }
-

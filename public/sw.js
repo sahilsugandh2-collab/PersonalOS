@@ -19,4 +19,3 @@ self.addEventListener('fetch', (event) => {
     return response
   }).catch(async () => (await caches.match(event.request)) || (await caches.match('/'))))
 })
-

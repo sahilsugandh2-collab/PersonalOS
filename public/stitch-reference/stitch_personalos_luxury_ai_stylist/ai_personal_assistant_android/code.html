@@ -106,7 +106,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <div class="min-h-[884px] bg-surface text-on-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
     <header class="px-page-margin-mobile py-gutter-md border-b border-border-primary bg-surface-secondary flex items-center justify-between gap-gutter-sm sticky top-0 z-20">
-      <a href="#home" class="inline-flex items-center gap-gutter-xs text-on-surface" aria-label="Back to Dashboard">
+      <a href="#home" class="inline-flex items-center gap-gutter-xs text-on-surface" aria-label="Back to Dashboard" data-pos-action="open-functional">
         <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
         <span class="font-headline text-headline-sm" data-design-text-token="headline-sm">Atelier AI</span>
       </a>
@@ -130,13 +130,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <div class="flex flex-col gap-gutter-sm">
         <div class="flex gap-gutter-xs overflow-x-auto pb-gutter-xs">
-          <button type="button" class="px-gutter-sm py-gutter-xs rounded-full bg-surface-card border border-border-primary font-label text-label-md text-text-secondary shrink-0" data-design-text-token="label-md">Review my outfit</button>
-          <button type="button" class="px-gutter-sm py-gutter-xs rounded-full bg-surface-card border border-border-primary font-label text-label-md text-text-secondary shrink-0" data-design-text-token="label-md">Recommend haircut</button>
+          <button type="button" class="px-gutter-sm py-gutter-xs rounded-full bg-surface-card border border-border-primary font-label text-label-md text-text-secondary shrink-0" data-design-text-token="label-md" data-pos-action="open-functional">Review my outfit</button>
+          <button type="button" class="px-gutter-sm py-gutter-xs rounded-full bg-surface-card border border-border-primary font-label text-label-md text-text-secondary shrink-0" data-design-text-token="label-md" data-pos-action="open-functional">Recommend haircut</button>
         </div>
         <div class="flex items-center gap-gutter-xs">
-          <button type="button" aria-label="Upload photo" class="w-11 h-11 rounded-md bg-surface-card border border-border-primary text-text-secondary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_photo_alternate</span></button>
+          <button type="button" aria-label="Upload photo" class="w-11 h-11 rounded-md bg-surface-card border border-border-primary text-text-secondary flex items-center justify-center shrink-0" data-pos-action="open-functional"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_photo_alternate</span></button>
           <input type="text" placeholder="Ask anything..." class="flex-1 h-11 px-gutter-md rounded-md bg-surface-secondary text-on-surface border border-border-primary font-body text-body-md placeholder:text-text-muted focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent">
-          <button type="button" class="h-11 px-gutter-md rounded-md bg-primary text-on-primary font-label text-label-md"><span data-design-text-token="label-md">Send</span></button>
+          <button type="button" class="h-11 px-gutter-md rounded-md bg-primary text-on-primary font-label text-label-md" data-pos-action="open-functional"><span data-design-text-token="label-md">Send</span></button>
         </div>
       </div>
     </main>

@@ -4,7 +4,7 @@ import { requireUser, sendDbError, userRequest } from '../supabase.js'
 
 export const workspaceRouter = Router()
 workspaceRouter.use(requireUser)
-const kinds = ['routine', 'fitness', 'progress', 'colour', 'hair', 'skin', 'haircare', 'settings'] as const
+const kinds = ['routine', 'fitness', 'progress', 'colour', 'hair', 'skin', 'haircare', 'settings', 'assistant'] as const
 const kindSchema = z.enum(kinds)
 const dataSchema = z.record(z.string(), z.unknown())
 
@@ -35,4 +35,3 @@ workspaceRouter.delete('/:kind/:id', async (req, res) => {
   if (!count) return res.status(404).json({ error: 'Workspace record not found.' })
   return res.status(204).end()
 })
-

@@ -30,4 +30,3 @@ export function sendDbError(res: Response, error: { code?: string; message: stri
   console.error('Supabase request failed:', error.code ?? 'unknown', error.message)
   return res.status(500).json({ error: 'We could not save that right now. Please try again.' })
 }
-

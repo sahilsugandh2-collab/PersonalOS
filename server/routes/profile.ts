@@ -23,6 +23,29 @@ profileRouter.put('/', async (req, res) => {
   return res.json({ profile: data })
 })
 
+profileRouter.post('/onboarding/complete', async (req, res) => {
+  const parsed = profileSchema.safeParse(req.body)
+  if (!parsed.success || !parsed.data.display_name?.trim()) return res.status(400).json({ error: 'Add your name to finish setting up your profile.' })
+  const { user, supabase } = userRequest(req)
+  const { data, error } = await supabase.from('profiles').upsert({
+    ...parsed.data,
+    user_id: user.id,
+    onboarding_completed_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  }, { onConflict: 'user_id' }).select('*').single()
+  if (error) return sendDbError(res, error)
+  return res.json({ profile: data })
+})
+
+profileRouter.post('/release-dismissal', async (req, res) => {
+  const parsed = z.object({ release_id: z.string().trim().min(1).max(80) }).strict().safeParse(req.body)
+  if (!parsed.success) return res.status(400).json({ error: 'Invalid update notice.' })
+  const { user, supabase } = userRequest(req)
+  const { data, error } = await supabase.from('profiles').update({ last_seen_release_id: parsed.data.release_id }).eq('user_id', user.id).select('last_seen_release_id').single()
+  if (error) return sendDbError(res, error)
+  return res.json({ last_seen_release_id: data.last_seen_release_id })
+})
+
 profileRouter.get('/check-ins', async (req, res) => {
   const { data, error } = await userRequest(req).supabase.from('profile_checkins').select('id,height_cm,weight_kg,skin_type,hair_type,created_at').order('created_at', { ascending: false }).limit(24)
   if (error) return sendDbError(res, error)
@@ -42,4 +65,3 @@ profileRouter.post('/check-ins', async (req, res) => {
   if (updateError) return sendDbError(res, updateError)
   return res.status(201).json({ checkIn: data })
 })
-

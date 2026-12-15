@@ -3,8 +3,8 @@ import { gsap } from 'gsap'
 import { supabase } from './api'
 import './AuthScreen.css'
 
-type AuthMode = 'login' | 'signup' | 'recovery'
-type Props = { initialMode: 'login' | 'signup'; onClose: () => void; onNotice: (message: string) => void }
+type AuthMode = 'login' | 'signup' | 'recovery' | 'update'
+type Props = { initialMode: 'login' | 'signup' | 'update'; onClose: () => void; onNotice: (message: string) => void }
 
 export function AuthScreen({ initialMode, onClose, onNotice }: Props) {
   const root = useRef<HTMLDivElement>(null)
@@ -17,6 +17,7 @@ export function AuthScreen({ initialMode, onClose, onNotice }: Props) {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
@@ -74,6 +75,13 @@ export function AuthScreen({ initialMode, onClose, onNotice }: Props) {
         if (authError) throw authError
         onNotice('You’re signed in. Syncing your style space…')
         closeScreen(true)
+      } else if (mode === 'update') {
+        if (password.length < 8) throw new Error('Choose a password with at least 8 characters.')
+        if (password !== confirmPassword) throw new Error('Those passwords don’t match yet.')
+        const { error: authError } = await supabase.auth.updateUser({ password })
+        if (authError) throw authError
+        onNotice('Your password has been updated.')
+        closeScreen(true)
       } else if (mode === 'signup') {
         const { data, error: authError } = await supabase.auth.signUp({ email, password, options: { data: { display_name: name } } })
         if (authError) throw authError
@@ -98,11 +106,13 @@ export function AuthScreen({ initialMode, onClose, onNotice }: Props) {
     setError('')
     if (!supabase) { setError('Account access is not configured yet. Please try again later.'); return }
     const { error: authError } = await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.origin } })
-    if (authError) setError(authError.message)
+    if (authError) setError(authError.message.toLowerCase().includes('provider')
+      ? 'Google sign-in is not enabled for this project yet. Use email, or enable Google under Supabase Authentication providers.'
+      : authError.message)
   }
 
-  const title = mode === 'login' ? 'Welcome back' : mode === 'signup' ? 'Create your atelier' : 'Reset password'
-  const subtitle = mode === 'login' ? 'Sign in to your private styling and lifestyle workspace.' : mode === 'signup' ? 'Create a personal space for your wardrobe, looks, and routines.' : 'We’ll send you a link to choose a new password.'
+  const title = mode === 'login' ? 'Welcome back' : mode === 'signup' ? 'Create your atelier' : mode === 'update' ? 'Choose a new password' : 'Reset password'
+  const subtitle = mode === 'login' ? 'Sign in to your private styling and lifestyle workspace.' : mode === 'signup' ? 'Create a personal space for your wardrobe, looks, and routines.' : mode === 'update' ? 'Use a new password to secure your account.' : 'We’ll send you a link to choose a new password.'
 
   return <div className="auth-screen" ref={root} role="dialog" aria-modal="true" aria-labelledby="auth-heading">
     <div className="auth-image-panel" ref={imagePanel}>
@@ -113,23 +123,23 @@ export function AuthScreen({ initialMode, onClose, onNotice }: Props) {
       <button type="button" className="auth-close" aria-label="Close sign in" onClick={() => closeScreen()}>×</button>
       <div className="auth-content-inner">
         <div className="auth-heading-group auth-reveal"><span className="auth-overline">ATELIER ACCESS</span><h1 id="auth-heading">{title}</h1><p>{subtitle}</p></div>
-        <div className="auth-mode-tabs auth-reveal" role="tablist" aria-label="Account access">
+        {mode !== 'update' && <div className="auth-mode-tabs auth-reveal" role="tablist" aria-label="Account access">
           <button type="button" role="tab" aria-selected={mode === 'login'} className={mode === 'login' ? 'active' : ''} onClick={() => { setError(''); setNotice(''); setMode('login') }}>Login</button>
           <button type="button" role="tab" aria-selected={mode === 'signup'} className={mode === 'signup' ? 'active' : ''} onClick={() => { setError(''); setNotice(''); setMode('signup') }}>Sign up</button>
           <button type="button" role="tab" aria-selected={mode === 'recovery'} className={mode === 'recovery' ? 'active' : ''} onClick={() => { setError(''); setNotice(''); setMode('recovery') }}>Recovery</button>
-        </div>
-        <button type="button" className="auth-google auth-reveal" onClick={() => void continueWithGoogle()} disabled={busy}><span aria-hidden="true">G</span>Continue with Google</button>
-        <div className="auth-divider auth-reveal"><i/><span>or with email</span><i/></div>
+        </div>}
+        {mode !== 'update' && <><button type="button" className="auth-google auth-reveal" onClick={() => void continueWithGoogle()} disabled={busy}><span aria-hidden="true">G</span>Continue with Google</button>
+        <div className="auth-divider auth-reveal"><i/><span>or with email</span><i/></div></>}
         <form ref={formBody} className="auth-fields auth-reveal" onSubmit={(event) => void submit(event)}>
           {mode === 'signup' && <label className="auth-field"><span>Full name</span><input autoComplete="name" required minLength={2} value={name} onChange={(event) => setName(event.target.value)} placeholder="Arjun Mehta"/></label>}
-          <label className="auth-field"><span>Email address</span><input type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="arjun@atelier.in"/></label>
-          {mode !== 'recovery' && <label className="auth-field"><span className="auth-password-label">Password{mode === 'login' && <button type="button" onClick={() => { setError(''); setNotice(''); setMode('recovery') }}>Forgot password?</button>}</span><input type="password" autoComplete={mode === 'login' ? 'current-password' : 'new-password'} required minLength={mode === 'signup' ? 8 : undefined} value={password} onChange={(event) => setPassword(event.target.value)} placeholder={mode === 'login' ? 'Enter your password' : 'At least 8 characters'}/></label>}
+          {mode !== 'update' && <label className="auth-field"><span>Email address</span><input type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="arjun@atelier.in"/></label>}
+          {mode !== 'recovery' && <label className="auth-field"><span className="auth-password-label">{mode === 'update' ? 'New password' : 'Password'}{mode === 'login' && <button type="button" onClick={() => { setError(''); setNotice(''); setMode('recovery') }}>Forgot password?</button>}</span><input type="password" autoComplete={mode === 'login' ? 'current-password' : 'new-password'} required minLength={mode === 'login' ? undefined : 8} value={password} onChange={(event) => setPassword(event.target.value)} placeholder={mode === 'login' ? 'Enter your password' : 'At least 8 characters'}/></label>}
+          {mode === 'update' && <label className="auth-field"><span>Confirm new password</span><input type="password" autoComplete="new-password" required minLength={8} value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} placeholder="Enter the new password again"/></label>}
           {error && <p className="auth-error" role="alert">{error}</p>}{notice && <p className="auth-success" role="status">{notice}</p>}
-          <button type="submit" className="auth-submit" disabled={busy}>{busy ? 'One moment…' : mode === 'login' ? 'Sign in' : mode === 'signup' ? 'Create Account' : 'Send Recovery Link'}<span>→</span></button>
+          <button type="submit" className="auth-submit" disabled={busy}>{busy ? 'One moment…' : mode === 'login' ? 'Sign in' : mode === 'signup' ? 'Create Account' : mode === 'update' ? 'Update Password' : 'Send Recovery Link'}<span>→</span></button>
         </form>
         <p className="auth-privacy-note auth-reveal">Your account is yours. Profile details are optional and can be updated at any time.</p>
       </div>
     </main>
   </div>
 }
-

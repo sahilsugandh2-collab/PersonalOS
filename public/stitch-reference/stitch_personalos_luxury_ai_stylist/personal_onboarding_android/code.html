@@ -108,7 +108,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <header class="flex flex-col gap-gutter-sm">
       <div class="flex items-center justify-between">
         <span class="font-label text-label-md text-accent tabular-nums" data-design-text-token="label-md">Step 8 of 8</span>
-        <button type="button" class="font-label text-label-md text-text-secondary" data-design-text-token="label-md">Skip</button>
+        <button type="button" class="font-label text-label-md text-text-secondary" data-design-text-token="label-md" data-pos-action="open-functional">Skip</button>
       </div>
       <div class="w-full h-1.5 rounded-full bg-surface-elevated overflow-hidden">
         <div class="h-full w-full rounded-full bg-accent"></div>
@@ -128,7 +128,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Natural-Light Portrait</span>
             <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">For undertone &amp; hair recommendations</span>
           </div>
-          <button type="button" class="h-9 px-gutter-md rounded-sm bg-surface-elevated border border-border-primary font-label text-label-md shrink-0" data-design-text-token="label-md">Upload</button>
+          <button type="button" class="h-9 px-gutter-md rounded-sm bg-surface-elevated border border-border-primary font-label text-label-md shrink-0" data-design-text-token="label-md" data-pos-action="open-functional">Upload</button>
         </div>
 
         <div class="p-gutter-md rounded-lg bg-surface-card border border-dashed border-border-secondary flex items-center justify-between gap-gutter-sm">
@@ -136,14 +136,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Full-Length Reference</span>
             <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">For fit &amp; silhouette calibration</span>
           </div>
-          <button type="button" class="h-9 px-gutter-md rounded-sm bg-surface-elevated border border-border-primary font-label text-label-md shrink-0" data-design-text-token="label-md">Upload</button>
+          <button type="button" class="h-9 px-gutter-md rounded-sm bg-surface-elevated border border-border-primary font-label text-label-md shrink-0" data-design-text-token="label-md" data-pos-action="open-functional">Upload</button>
         </div>
       </div>
     </main>
 
     <footer class="flex flex-col gap-gutter-xs">
-      <button type="button" class="h-12 rounded-md bg-primary text-on-primary font-label text-label-lg"><span data-design-text-token="label-lg">Complete Setup</span></button>
-      <button type="button" class="h-11 rounded-md bg-secondary text-on-secondary border border-border-primary font-label text-label-md"><span data-design-text-token="label-md">Skip for now</span></button>
+      <button type="button" class="h-12 rounded-md bg-primary text-on-primary font-label text-label-lg" data-pos-action="open-functional"><span data-design-text-token="label-lg">Complete Setup</span></button>
+      <button type="button" class="h-11 rounded-md bg-secondary text-on-secondary border border-border-primary font-label text-label-md" data-pos-action="open-functional"><span data-design-text-token="label-md">Skip for now</span></button>
     </footer>
   </div>
 

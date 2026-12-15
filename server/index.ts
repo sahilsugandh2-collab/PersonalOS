@@ -33,4 +33,3 @@ app.use((err: unknown, _req: express.Request, res: express.Response, _next: expr
 })
 
 app.listen(port, () => console.log(`PersonalOS API listening on http://localhost:${port}`))
-

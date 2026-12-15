@@ -15,4 +15,3 @@ productsRouter.get('/', async (req, res) => {
   if (error) return sendDbError(res, error)
   return res.json({ products: data })
 })
-

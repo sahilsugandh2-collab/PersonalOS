@@ -2,4 +2,3 @@
 @media(max-width:900px){.auth-screen{grid-template-columns:.82fr 1.18fr}.auth-content-panel{padding:57px 27px}.auth-heading-group h1{font-size:36px}}
 @media(max-width:660px){.auth-screen{display:block}.auth-image-panel{display:none}.auth-content-panel{min-height:100vh;min-height:100dvh;padding:76px 23px 30px}.auth-content-inner{max-width:430px;margin:auto;gap:21px}.auth-close{right:17px;top:16px;width:36px;height:36px}.auth-heading-group h1{font-size:35px}.auth-heading-group p{font-size:12px}.auth-privacy-note{margin-top:3px}}
 @media(prefers-reduced-motion:reduce){.auth-screen *{scroll-behavior:auto!important;transition:none!important}}
-

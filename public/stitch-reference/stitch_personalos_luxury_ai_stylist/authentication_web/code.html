@@ -125,13 +125,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <!-- Mode Tabs: Login / Sign up / Forgot Password -->
         <div class="grid grid-cols-3 gap-gutter-xs p-gutter-xs rounded-md bg-surface-secondary border border-border-primary">
-          <button type="button" data-mode="login" class="auth-tab h-9 rounded-sm bg-surface-elevated text-on-surface font-label text-label-md"><span data-design-text-token="label-md">Login</span></button>
-          <button type="button" data-mode="signup" class="auth-tab h-9 rounded-sm text-text-secondary font-label text-label-md"><span data-design-text-token="label-md">Sign up</span></button>
-          <button type="button" data-mode="forgot" class="auth-tab h-9 rounded-sm text-text-secondary font-label text-label-md"><span data-design-text-token="label-md">Recovery</span></button>
+          <button type="button" data-mode="login" class="auth-tab h-9 rounded-sm bg-surface-elevated text-on-surface font-label text-label-md" data-pos-action="open-functional"><span data-design-text-token="label-md">Login</span></button>
+          <button type="button" data-mode="signup" class="auth-tab h-9 rounded-sm text-text-secondary font-label text-label-md" data-pos-action="open-functional"><span data-design-text-token="label-md">Sign up</span></button>
+          <button type="button" data-mode="forgot" class="auth-tab h-9 rounded-sm text-text-secondary font-label text-label-md" data-pos-action="open-functional"><span data-design-text-token="label-md">Recovery</span></button>
         </div>
 
         <!-- Google Auth -->
-        <button type="button" class="h-11 px-gutter-md rounded-md bg-surface-card border border-border-primary text-on-surface font-label text-label-lg flex items-center justify-center gap-gutter-sm hover:border-border-secondary">
+        <button type="button" class="h-11 px-gutter-md rounded-md bg-surface-card border border-border-primary text-on-surface font-label text-label-lg flex items-center justify-center gap-gutter-sm hover:border-border-secondary" data-pos-action="open-functional">
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">passkey</span>
           <span data-design-text-token="label-lg">Continue with Google</span>
         </button>
@@ -157,12 +157,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <label id="password-field" class="flex flex-col gap-gutter-xs">
             <div class="flex items-center justify-between">
               <span class="font-label text-label-md text-text-secondary" data-design-text-token="label-md">Password</span>
-              <button type="button" id="forgot-link" class="font-label text-label-md text-accent hover:underline"><span data-design-text-token="label-md">Forgot password?</span></button>
+              <button type="button" id="forgot-link" class="font-label text-label-md text-accent hover:underline" data-pos-action="open-functional"><span data-design-text-token="label-md">Forgot password?</span></button>
             </div>
             <input type="password" placeholder="Enter your password" class="h-11 px-gutter-md rounded-md bg-surface-secondary text-on-surface border border-border-primary font-body text-body-md placeholder:text-text-muted focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent">
           </label>
 
-          <button type="submit" id="auth-submit" class="h-11 mt-gutter-xs rounded-md bg-primary text-on-primary font-label text-label-lg hover:opacity-90">
+          <button type="submit" id="auth-submit" class="h-11 mt-gutter-xs rounded-md bg-primary text-on-primary font-label text-label-lg hover:opacity-90" data-pos-action="open-functional">
             <span data-design-text-token="label-lg">Sign in</span>
           </button>
           <p id="recovery-msg" class="hidden font-body text-body-sm text-success" data-design-text-token="body-sm">Password recovery link sent to your email.</p>
