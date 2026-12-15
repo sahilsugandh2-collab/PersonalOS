@@ -23,6 +23,7 @@ export type StyleProfile = {
 
 export type SavedOutfit = {
   id: string
+  title?: string
   occasion: string
   style: string
   preference: string
