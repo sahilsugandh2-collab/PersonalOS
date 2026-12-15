@@ -1,0 +1,13 @@
+{
+  "name": "PersonalOS — Your Style. Your Routine.",
+  "short_name": "PersonalOS",
+  "description": "A personal wardrobe and everyday styling companion.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080808",
+  "theme_color": "#080808",
+  "icons": [
+    { "src": "/personalos-mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
+
