@@ -1,0 +1,212 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Colour Analysis (Android) — PersonalOS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#F5F5F5',
+        'on-primary': '#080808',
+        'secondary': '#202020',
+        'on-secondary': '#F5F5F5',
+        'accent': '#C5A46D',
+        'on-accent': '#080808',
+        'surface': '#080808',
+        'on-surface': '#F5F5F5',
+        'surface-secondary': '#101010',
+        'on-surface-secondary': '#F5F5F5',
+        'surface-card': '#171717',
+        'on-surface-card': '#F5F5F5',
+        'surface-elevated': '#202020',
+        'on-surface-elevated': '#F5F5F5',
+        'border-primary': '#292929',
+        'border-secondary': '#383838',
+        'text-secondary': '#A1A1A1',
+        'text-muted': '#707070',
+        'success': '#8AA88A',
+        'on-success': '#080808',
+        'warning': '#D6AD70',
+        'on-warning': '#080808',
+        'error': '#C87878',
+        'on-error': '#080808',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-editorial': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-editorial-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-overline': ['11px', { lineHeight: '16px', letterSpacing: '1.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@500;600;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] bg-surface text-on-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top App Header -->
+    <header class="px-page-margin-mobile py-gutter-md border-b border-border-primary bg-surface-secondary flex items-center justify-between gap-gutter-sm sticky top-0 z-20">
+      <div class="flex flex-col">
+        <span class="font-headline text-headline-sm tracking-widest text-on-surface" data-design-text-token="headline-sm">PERSONALOS</span>
+        <span class="font-label text-label-md text-text-secondary tabular-nums" data-design-text-token="label-md">Mumbai · 24°C Clear</span>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" aria-label="Open AI Assistant" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-card text-accent border border-border-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+        </button>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6pQHs9NO5a9UwjrsNTlQmoaE_MW0M_fK--eAQFeOFgGzn2_XeLryvkaV3Wkaa_05T9nHOq1ecbcaup8g-CfthiaDvX0Bhie3x-GQQ42J68Lx6IyXMkpwcbCCKVBGAWzTOqDjz0E66JqWrvN6DzJtwy_LFmG5SMm_8JfdsfmjJOXAcpJ94qFTL2bRNZ-uybW8OM5Puaspm44-d7voya5Z0demcJ5OOMFXZwlDq0QAgiHMJX-8U" alt="Arjun Mehta" class="w-9 h-9 rounded-full object-cover border border-border-primary">
+      </div>
+    </header>
+
+    <main class="flex-1 px-page-margin-mobile py-gutter-lg flex flex-col gap-gutter-lg">
+      <section class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-overline uppercase text-accent" data-design-text-token="label-overline">CHROMATIC PROFILE</span>
+        <h1 class="font-display text-display-editorial-mobile text-on-surface" data-design-text-token="display-editorial-mobile">Colour Analysis</h1>
+      </section>
+
+      <!-- Portrait & Season Summary -->
+      <article class="bg-surface-card border border-border-primary rounded-lg overflow-hidden flex flex-col">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBVrTLyAs8ACDXZ4vWQn-605dTZeKZHZemzHmWDbGiRlkVSJejRf5Ou2JTCLAuTvsus4Plyek7Ppnun3fpyNquLG19SJTMF6SsU0eCfGszuAPDIvH5M7xTjOfGyJDlGthb-CRMx8zJM6lJJQd2lZErdAHfVv7vsLFKS-rMA7hIe_OOwUJyOcyJsPcEgu5qyoPsrPixX1ZfC0XjnbaX3zpvI33pBeV-caV-s9rLncdZodOT4_SboX6Bb3Y17hhn4RM0wIw" alt="Arjun Mehta Portrait" class="w-full h-72 object-cover">
+        <div class="p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Deep Autumn</span>
+            <span class="font-label text-label-md text-success tabular-nums" data-design-text-token="label-md">89% Confidence</span>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-xs">
+            <div class="p-gutter-sm rounded-sm bg-surface-secondary border border-border-primary">
+              <span class="font-label text-label-md text-text-secondary block" data-design-text-token="label-md">Undertone</span>
+              <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Warm Olive</span>
+            </div>
+            <div class="p-gutter-sm rounded-sm bg-surface-secondary border border-border-primary">
+              <span class="font-label text-label-md text-text-secondary block" data-design-text-token="label-md">Contrast</span>
+              <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Med-High</span>
+            </div>
+          </div>
+          <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">
+            Lighting affects readings; scan in indirect daylight for best accuracy.
+          </p>
+        </div>
+      </article>
+
+      <!-- Best Colours Swatches -->
+      <section class="bg-surface-card border border-border-primary rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Best Clothing Colours</h2>
+        <div class="grid grid-cols-5 gap-gutter-xs">
+          <span class="h-12 rounded-sm border border-border-secondary" style="background-color: #2B211B;" aria-label="Espresso"></span>
+          <span class="h-12 rounded-sm border border-border-secondary" style="background-color: #1F2421;" aria-label="Pine"></span>
+          <span class="h-12 rounded-sm border border-border-secondary" style="background-color: #3B3A36;" aria-label="Charcoal"></span>
+          <span class="h-12 rounded-sm border border-border-secondary" style="background-color: #8C6D46;" aria-label="Camel"></span>
+          <span class="h-12 rounded-sm border border-border-secondary" style="background-color: #121212;" aria-label="Obsidian"></span>
+        </div>
+      </section>
+
+      <!-- Neutrals & Accessories -->
+      <section class="bg-surface-card border border-border-primary rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Neutrals &amp; Accessories</h2>
+        <div class="grid grid-cols-4 gap-gutter-xs">
+          <span class="h-10 rounded-sm border border-border-secondary" style="background-color: #EAE4D7;" aria-label="Warm Ivory"></span>
+          <span class="h-10 rounded-sm border border-border-secondary" style="background-color: #7A7267;" aria-label="Taupe"></span>
+          <span class="h-10 rounded-sm border border-border-secondary" style="background-color: #484C52;" aria-label="Slate"></span>
+          <span class="h-10 rounded-sm border border-border-secondary" style="background-color: #1D2432;" aria-label="Deep Navy"></span>
+        </div>
+        <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Metals: Brushed Gold, Aged Brass · Leather: Espresso</span>
+      </section>
+    </main>
+
+    <!-- Fixed Android Bottom Navigation -->
+    <nav aria-label="Mobile Navigation" class="fixed bottom-0 inset-x-0 z-30 bg-surface-secondary border-t border-border-primary px-gutter-sm py-gutter-sm grid grid-cols-5">
+      <a href="#home" class="flex flex-col items-center justify-center gap-gutter-xs text-text-secondary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Home</span>
+      </a>
+      <a href="#wardrobe" class="flex flex-col items-center justify-center gap-gutter-xs text-text-secondary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">checkroom</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Wardrobe</span>
+      </a>
+      <a href="#stylist" class="flex flex-col items-center justify-center gap-gutter-xs text-accent">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Stylist</span>
+      </a>
+      <a href="#grooming" class="flex flex-col items-center justify-center gap-gutter-xs text-text-secondary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">spa</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Grooming</span>
+      </a>
+      <a href="#profile" class="flex flex-col items-center justify-center gap-gutter-xs text-text-secondary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+
+
+</body></html>
