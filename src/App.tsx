@@ -60,8 +60,8 @@ function App(){
  },[])
 
  useEffect(()=>{
-  if(authReady&&accountLoaded&&!profile.name&&!localStorage.getItem('pos-onboarding-complete'))setModal('profile')
- },[authReady,accountLoaded,profile.name])
+  if(authReady&&accountLoaded&&session&&!profile.name&&!localStorage.getItem('pos-onboarding-complete'))setModal('profile')
+ },[authReady,accountLoaded,profile.name,session?.user.id])
 
  useEffect(()=>{
   if(!session)return
@@ -126,7 +126,7 @@ function App(){
  const authLabel=session?.user.email||'Your profile'
 
  if(!authReady)return <div className="loading-screen"><span className="brand-mark">p.</span><p>Setting your style space...</p></div>
- return <div className="app-shell">
+ return <div className="app-shell stitch-mode">
   <aside className={`sidebar ${mobileMenu?'is-open':''}`}>
    <button className="brand" onClick={()=>go('home')}><span className="brand-mark">p.</span><span>PERSONALOS<small>YOUR STYLE. YOUR ROUTINE.</small></span></button>
    <div className="side-scroll">{menuGroups.map(group=><div className="nav-group" key={group.label}><p className="nav-label">{group.label}</p>{group.items.map(item=><button key={item.id} className={`nav-item ${page===item.id?'active':''}`} onClick={()=>go(item.id)}><span className="nav-icon">{item.icon}</span>{item.label}{item.id==='wardrobe'&&<span className="nav-count">{wardrobe.length}</span>}</button>)}</div>)}</div>
@@ -137,7 +137,7 @@ function App(){
    <header className="topbar"><button className="mobile-menu" onClick={()=>setMobileMenu(true)} aria-label="Open navigation">☰</button><div className="crumb">PERSONALOS <i>/</i> {pageNames[page].toUpperCase()}</div><div className="top-actions"><span className="date-label">{new Intl.DateTimeFormat('en-IN',{weekday:'short',day:'2-digit',month:'short'}).format(new Date()).toUpperCase()}</span><span className={`sync-indicator ${cloud?'connected':''}`}><i/>{cloud?'SYNCED':'ON THIS DEVICE'}</span><button className="profile-button" onClick={()=>session?go('settings'):setModal('auth')}>{profile.name?.[0]?.toUpperCase()||'↗'}</button></div></header>
    {checkinDue&&<div className="checkin-banner"><span className="gold-spark">✳</span><div><strong>A new month, a fresh check-in</strong><p>Review your self-reported profile when it suits you. Height updates are optional.</p></div><button className="inline-action" onClick={()=>setModal('profile')}>Review details <b>→</b></button><button className="close-banner" onClick={()=>setCheckinDismissed(true)}>×</button></div>}
    {notice&&<div className="notice-bar"><span>{notice}</span><button onClick={()=>setNotice('')}>×</button></div>}
-   <PageContent page={page} profile={profile} wardrobe={wardrobe} looks={looks} records={records} session={session} onAddItem={()=>setModal('item')} onRemoveItem={removeWardrobe} onStyle={()=>go('stylist')} onGo={go} onSaveLook={saveLook} onProfile={()=>setModal('profile')} onStore={storeRecord} onNotice={setNotice} />
+   <PageContent page={page} profile={profile} wardrobe={wardrobe} looks={looks} records={records} session={session} onAddItem={()=>setModal('item')} onRemoveItem={removeWardrobe} onStyle={()=>go('stylist')} onGo={go} onSaveLook={saveLook} onProfile={()=>setModal('profile')} onAuth={()=>setModal('auth')} onStore={storeRecord} onNotice={setNotice} />
    <footer className="footer"><span>PERSONALOS <b>·</b> YOUR STYLE. YOUR ROUTINE. YOUR EVOLUTION.</span><span>Thoughtful by design.</span></footer>
   </main>
   <nav className="mobile-tabs">{([{id:'home',icon:'⌂'},{id:'wardrobe',icon:'▦'},{id:'stylist',icon:'✳'},{id:'shopping',icon:'◇'},{id:'settings',icon:'◉'}] as {id:PageId;icon:string}[]).map(x=><button key={x.id} className={page===x.id?'selected':''} onClick={()=>go(x.id)}><span>{x.icon}</span><small>{x.id==='settings'?'Profile':pageNames[x.id].replace('AI Personal ','')}</small></button>)}</nav>
@@ -153,11 +153,36 @@ function mapLookRow(value:Record<string,unknown>,wardrobe:WardrobeItem[]):SavedO
 function clearLocalAccountData(){for(const key of ['pos-profile','pos-wardrobe','pos-outfits','pos-workspace','pos-chat','pos-skin-routine','pos-hair-routine','pos-privacy'])localStorage.removeItem(key)}
 function errorText(error:unknown){return error instanceof Error?error.message:'Something went wrong.'}
 
-function PageContent(props:{page:PageId;profile:StyleProfile;wardrobe:WardrobeItem[];looks:SavedOutfit[];records:WorkspaceRecord[];session:Session;onAddItem:()=>void;onRemoveItem:(id:string)=>void;onStyle:()=>void;onGo:(page:PageId)=>void;onSaveLook:(look:SavedOutfit)=>void;onProfile:()=>void;onStore:(kind:WorkspaceKind,data:Record<string,unknown>)=>Promise<void>;onNotice:(message:string)=>void}){
+function PageContent(props:{page:PageId;profile:StyleProfile;wardrobe:WardrobeItem[];looks:SavedOutfit[];records:WorkspaceRecord[];session:Session;onAddItem:()=>void;onRemoveItem:(id:string)=>void;onStyle:()=>void;onGo:(page:PageId)=>void;onSaveLook:(look:SavedOutfit)=>void;onProfile:()=>void;onAuth:()=>void;onStore:(kind:WorkspaceKind,data:Record<string,unknown>)=>Promise<void>;onNotice:(message:string)=>void}){
+ if(readLocal('pos-exact-stitch-design',true))return <StitchScreen page={props.page} session={props.session} onGo={props.onGo} onAddItem={props.onAddItem} onProfile={props.onProfile} onAuth={props.onAuth}/> 
  const{page,...shared}=props
  switch(page){
   case'home':return <Dashboard {...shared}/>;case'wardrobe':return <WardrobePage {...shared}/>;case'stylist':return <StylistPage {...shared}/>;case'planner':return <PlannerPage {...shared}/>;case'colour':return <ColourPage {...shared}/>;case'hair':return <HairPage {...shared}/>;case'skin':return <RoutinePage {...shared} kind="skin"/>;case'haircare':return <RoutinePage {...shared} kind="haircare"/>;case'fitness':return <FitnessPage {...shared}/>;case'shopping':return <ShoppingPage {...shared}/>;case'assistant':return <AssistantPage {...shared}/>;case'progress':return <ProgressPage {...shared}/>;case'settings':return <SettingsPage {...shared}/>;
  }
+}
+
+const stitchWeb:Record<PageId,string>={home:'main_dashboard_web',wardrobe:'my_digital_wardrobe_web',stylist:'ai_personal_stylist_web',planner:'outfit_planner_web',colour:'personal_colour_analysis_web',hair:'hair_beard_studio_web',skin:'skincare_dashboard_web',haircare:'haircare_dashboard_web',fitness:'fitness_dashboard_web',shopping:'smart_shopping_web',assistant:'ai_personal_assistant_web',progress:'progress_tracker_web',settings:'profile_settings_web'}
+const stitchAndroid:Partial<Record<PageId,string>>={home:'main_dashboard_android',wardrobe:'my_digital_wardrobe_android',stylist:'ai_personal_stylist_android',planner:'outfit_planner_android',colour:'personal_colour_analysis_android',hair:'hair_beard_studio_android',skin:'skincare_dashboard_android',haircare:'haircare_dashboard_android',fitness:'fitness_dashboard_android',shopping:'smart_shopping_android',assistant:'ai_personal_assistant_android',progress:'progress_tracker_android',settings:'profile_settings_android'}
+const stitchSubpages:Record<string,string>={landing:'landing_page_web',authentication:'authentication_web',onboarding:'personal_onboarding_web',add_clothing:'add_clothing_web'}
+function StitchScreen({page,session,onGo,onAddItem,onProfile,onAuth}:{page:PageId;session:Session;onGo:(page:PageId)=>void;onAddItem:()=>void;onProfile:()=>void;onAuth:()=>void}){
+ const[mobile,setMobile]=useState(()=>window.matchMedia('(max-width:760px)').matches)
+ const[subpage,setSubpage]=useState('')
+ useEffect(()=>{setSubpage('')},[page])
+ useEffect(()=>{const media=window.matchMedia('(max-width:760px)');const update=()=>setMobile(media.matches);media.addEventListener('change',update);return()=>media.removeEventListener('change',update)},[])
+ const screen=subpage?(mobile&&stitchSubpages[subpage]&&['authentication','onboarding','add_clothing'].includes(subpage)?`${stitchSubpages[subpage].replace('_web','')}_android`:stitchSubpages[subpage]):(page==='home'&&!session?'landing_page_web':(mobile?(stitchAndroid[page]||stitchWeb[page]):stitchWeb[page]))
+ const navigate=(label:string)=>{
+  const text=label.toLowerCase().replace(/\s+/g,' ').trim()
+  const routes:[string,PageId][]=[['dashboard','home'],['overview','home'],['ai stylist','stylist'],['personal stylist','stylist'],['wardrobe','wardrobe'],['outfit planner','planner'],['colour analysis','colour'],['hair & beard','hair'],['skincare','skin'],['haircare','haircare'],['fitness','fitness'],['shopping','shopping'],['progress tracker','progress'],['assistant','assistant'],['settings','settings']]
+  const found=routes.find(([needle])=>text.includes(needle))
+  if(found){onGo(found[1]);return true}
+  if(text.includes('add clothing')||text.includes('add a piece')){setSubpage('add_clothing');return true}
+  if(text.includes('sign in')||text.includes('welcome back')){setSubpage('authentication');return true}
+  if(text.includes('get started')||text.includes('begin your style')){setSubpage('onboarding');return true}
+  if(text.includes('edit profile')||text.includes('profile settings')){onProfile();return true}
+  if(text.includes('add to wardrobe')||text.includes('save clothing')){onAddItem();return true}
+  return false
+ }
+ return <div className="stitch-screen"><iframe key={`${screen}-${page}`} title={pageNames[page]} src={`/stitch-reference/stitch_personalos_luxury_ai_stylist/${screen}/code.html`} onLoad={event=>{const doc=event.currentTarget.contentDocument;if(!doc)return;doc.addEventListener('click',e=>{const target=e.target as HTMLElement;const control=target.closest('a,button,[role="button"]') as HTMLElement|null;if(!control)return;const label=control.innerText||control.getAttribute('aria-label')||'';if(navigate(label))e.preventDefault()},true);doc.addEventListener('submit',e=>{e.preventDefault();if(screen.includes('authentication'))onAuth();else if(screen.includes('add_clothing'))onAddItem();else if(screen.includes('onboarding'))onProfile()},true)}}/></div>
 }
 
 type SharedProps=Omit<React.ComponentProps<typeof PageContent>,'page'>
