@@ -1,0 +1,183 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Onboarding — PersonalOS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#F5F5F5',
+        'on-primary': '#080808',
+        'secondary': '#202020',
+        'on-secondary': '#F5F5F5',
+        'accent': '#C5A46D',
+        'on-accent': '#080808',
+        'surface': '#080808',
+        'on-surface': '#F5F5F5',
+        'surface-secondary': '#101010',
+        'on-surface-secondary': '#F5F5F5',
+        'surface-card': '#171717',
+        'on-surface-card': '#F5F5F5',
+        'surface-elevated': '#202020',
+        'on-surface-elevated': '#F5F5F5',
+        'border-primary': '#292929',
+        'border-secondary': '#383838',
+        'text-secondary': '#A1A1A1',
+        'text-muted': '#707070',
+        'success': '#8AA88A',
+        'on-success': '#080808',
+        'warning': '#D6AD70',
+        'on-warning': '#080808',
+        'error': '#C87878',
+        'on-error': '#080808',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-editorial': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-editorial-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-overline': ['11px', { lineHeight: '16px', letterSpacing: '1.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@500;600;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] bg-surface text-on-surface flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Progress Header -->
+    <header class="h-16 px-page-margin border-b border-border-primary bg-surface-secondary flex items-center justify-between">
+      <span class="font-headline text-headline-sm tracking-widest text-on-surface" data-design-text-token="headline-sm">PERSONALOS</span>
+      <div class="flex items-center gap-gutter-md">
+        <span class="font-label text-label-md text-accent tabular-nums" data-design-text-token="label-md">Step 8 of 8 · Optional Photos</span>
+        <div class="w-32 h-1.5 rounded-full bg-surface-elevated overflow-hidden">
+          <div class="h-full w-full rounded-full bg-accent"></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[960px] w-full mx-auto p-page-margin flex flex-col gap-gutter-xl justify-center">
+      <!-- 8-Step Pill Trail -->
+      <div class="flex flex-wrap items-center gap-gutter-xs">
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-card border border-border-primary font-label text-label-md text-text-secondary" data-design-text-token="label-md">1. Personal</span>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-card border border-border-primary font-label text-label-md text-text-secondary" data-design-text-token="label-md">2. Fashion</span>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-card border border-border-primary font-label text-label-md text-text-secondary" data-design-text-token="label-md">3. Lifestyle</span>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-card border border-border-primary font-label text-label-md text-text-secondary" data-design-text-token="label-md">4. Appearance</span>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-card border border-border-primary font-label text-label-md text-text-secondary" data-design-text-token="label-md">5. Grooming</span>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-card border border-border-primary font-label text-label-md text-text-secondary" data-design-text-token="label-md">6. Fitness</span>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-card border border-border-primary font-label text-label-md text-text-secondary" data-design-text-token="label-md">7. Budget</span>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-elevated border border-accent font-label text-label-md text-on-surface" data-design-text-token="label-md">8. Photos</span>
+      </div>
+
+      <section class="bg-surface-card border border-border-primary rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-overline uppercase text-accent" data-design-text-token="label-overline">OPTIONAL PHOTO UPLOADS</span>
+          <h1 class="font-display text-display-editorial text-on-surface" data-design-text-token="display-editorial">Personalize your analysis</h1>
+          <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">
+            Photos are encrypted and private. Each upload unlocks more accurate AI recommendations—or you can skip and add them later.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <div class="p-gutter-lg rounded-md bg-surface-secondary border border-dashed border-border-secondary flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-[24px] text-accent" aria-hidden="true">face</span>
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Natural-Light Portrait</h2>
+              <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">
+                Why we ask: Estimates your seasonal colour palette, skin undertone, and face-shape proportions for hairstyle matching.
+              </p>
+            </div>
+            <button type="button" class="h-10 px-gutter-md rounded-sm bg-surface-card border border-border-primary text-on-surface font-label text-label-md w-fit">
+              <span data-design-text-token="label-md">Upload Portrait</span>
+            </button>
+          </div>
+
+          <div class="p-gutter-lg rounded-md bg-surface-secondary border border-dashed border-border-secondary flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-[24px] text-accent" aria-hidden="true">accessibility_new</span>
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Full-Length Outfit Reference</h2>
+              <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">
+                Why we ask: Helps calibrate trouser break, jacket proportions, and virtual outfit previews to your build.
+              </p>
+            </div>
+            <button type="button" class="h-10 px-gutter-md rounded-sm bg-surface-card border border-border-primary text-on-surface font-label text-label-md w-fit">
+              <span data-design-text-token="label-md">Upload Full-Length</span>
+            </button>
+          </div>
+        </div>
+
+        <footer class="flex items-center justify-between pt-gutter-md border-t border-border-primary">
+          <button type="button" class="h-11 px-gutter-lg rounded-md bg-secondary text-on-secondary border border-border-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Skip for now</span>
+          </button>
+          <button type="button" class="h-11 px-gutter-lg rounded-md bg-primary text-on-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Complete Setup</span>
+          </button>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+
+
+</body></html>
