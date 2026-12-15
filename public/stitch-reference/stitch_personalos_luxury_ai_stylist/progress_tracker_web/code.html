@@ -1,0 +1,232 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress Tracker — PersonalOS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#F5F5F5',
+        'on-primary': '#080808',
+        'secondary': '#202020',
+        'on-secondary': '#F5F5F5',
+        'accent': '#C5A46D',
+        'on-accent': '#080808',
+        'surface': '#080808',
+        'on-surface': '#F5F5F5',
+        'surface-secondary': '#101010',
+        'on-surface-secondary': '#F5F5F5',
+        'surface-card': '#171717',
+        'on-surface-card': '#F5F5F5',
+        'surface-elevated': '#202020',
+        'on-surface-elevated': '#F5F5F5',
+        'border-primary': '#292929',
+        'border-secondary': '#383838',
+        'text-secondary': '#A1A1A1',
+        'text-muted': '#707070',
+        'success': '#8AA88A',
+        'on-success': '#080808',
+        'warning': '#D6AD70',
+        'on-warning': '#080808',
+        'error': '#C87878',
+        'on-error': '#080808',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-editorial': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-editorial-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-overline': ['11px', { lineHeight: '16px', letterSpacing: '1.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@500;600;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="w-[250px] shrink-0 min-h-[1024px] bg-surface-secondary border-r border-border-primary flex flex-col justify-between py-gutter-lg px-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="px-gutter-sm flex flex-col gap-gutter-xs">
+          <span class="font-headline text-headline-sm tracking-widest text-on-surface" data-design-text-token="headline-sm">PERSONALOS</span>
+          <span class="font-label text-label-overline uppercase text-accent" data-design-text-token="label-overline">YOUR PERSONAL AI</span>
+        </div>
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-label text-label-overline uppercase text-text-secondary" data-design-text-token="label-overline">OVERVIEW</span>
+            <a href="#dashboard" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">space_dashboard</span><span class="font-label text-label-lg" data-design-text-token="label-lg">Dashboard</span></a>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-label text-label-overline uppercase text-text-secondary" data-design-text-token="label-overline">STYLE</span>
+            <a href="#ai-stylist" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span><span class="font-label text-label-lg" data-design-text-token="label-lg">AI Stylist</span></a>
+            <a href="#wardrobe" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">checkroom</span><span class="font-label text-label-lg" data-design-text-token="label-lg">My Wardrobe</span></a>
+            <a href="#outfit-planner" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_today</span><span class="font-label text-label-lg" data-design-text-token="label-lg">Outfit Planner</span></a>
+            <a href="#colour-analysis" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">palette</span><span class="font-label text-label-lg" data-design-text-token="label-lg">Colour Analysis</span></a>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-label text-label-overline uppercase text-text-secondary" data-design-text-token="label-overline">GROOMING</span>
+            <a href="#hair-beard" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">face</span><span class="font-label text-label-lg" data-design-text-token="label-lg">Hair &amp; Beard</span></a>
+            <a href="#skincare" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">water_drop</span><span class="font-label text-label-lg" data-design-text-token="label-lg">Skincare</span></a>
+            <a href="#haircare" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">spa</span><span class="font-label text-label-lg" data-design-text-token="label-lg">Haircare</span></a>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-label text-label-overline uppercase text-text-secondary" data-design-text-token="label-overline">LIFESTYLE</span>
+            <a href="#fitness" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">fitness_center</span><span class="font-label text-label-lg" data-design-text-token="label-lg">Fitness</span></a>
+            <a href="#shopping" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span><span class="font-label text-label-lg" data-design-text-token="label-lg">Shopping</span></a>
+            <a href="#progress" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm bg-surface-elevated text-on-surface"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-accent" aria-hidden="true">monitoring</span><span class="font-label text-label-lg" data-design-text-token="label-lg">Progress Tracker</span></span><span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span></a>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-label text-label-overline uppercase text-text-secondary" data-design-text-token="label-overline">INTELLIGENCE</span>
+            <a href="#ai-assistant" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat_bubble_outline</span><span class="font-label text-label-lg" data-design-text-token="label-lg">AI Assistant</span></a>
+          </div>
+        </nav>
+      </div>
+      <div class="flex flex-col gap-gutter-xs pt-gutter-md border-t border-border-primary">
+        <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span><span class="font-label text-label-lg" data-design-text-token="label-lg">Settings</span></a>
+        <a href="#help" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">help_outline</span><span class="font-label text-label-lg" data-design-text-token="label-lg">Help</span></a>
+        <a href="#profile" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm mt-gutter-xs rounded-md bg-surface-card border border-border-primary">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6pQHs9NO5a9UwjrsNTlQmoaE_MW0M_fK--eAQFeOFgGzn2_XeLryvkaV3Wkaa_05T9nHOq1ecbcaup8g-CfthiaDvX0Bhie3x-GQQ42J68Lx6IyXMkpwcbCCKVBGAWzTOqDjz0E66JqWrvN6DzJtwy_LFmG5SMm_8JfdsfmjJOXAcpJ94qFTL2bRNZ-uybW8OM5Puaspm44-d7voya5Z0demcJ5OOMFXZwlDq0QAgiHMJX-8U" alt="Arjun Mehta" class="w-8 h-8 rounded-full object-cover shrink-0">
+          <div class="flex flex-col"><span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Arjun Mehta</span><span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Atelier Member</span></div>
+        </a>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-16 px-page-margin border-b border-border-primary bg-surface flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+        <span class="font-label text-label-md text-text-secondary tabular-nums" data-design-text-token="label-md">Tue, Dec 15 · Mumbai · 24°C Clear</span>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" aria-label="Search wardrobe and looks" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card text-on-surface-card border border-border-primary"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span></button>
+          <button type="button" class="inline-flex items-center justify-center gap-gutter-sm h-10 px-gutter-md rounded-md bg-secondary text-on-secondary border border-border-primary font-label text-label-lg"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span><span data-design-text-token="label-lg">Add Item</span></button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-page-margin flex flex-col gap-gutter-xl max-w-[1160px] w-full mx-auto">
+        <section class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-overline uppercase text-accent" data-design-text-token="label-overline">EVOLUTION METRICS</span>
+          <h1 class="font-display text-display-editorial text-on-surface" data-design-text-token="display-editorial">Progress Tracker</h1>
+        </section>
+
+        <!-- 4 Summary Metrics -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+          <article class="bg-surface-card border border-border-primary rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-text-secondary" data-design-text-token="label-md">Weekly Consistency</span>
+            <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">88%</span>
+          </article>
+          <article class="bg-surface-card border border-border-primary rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-text-secondary" data-design-text-token="label-md">Grooming Completion</span>
+            <span class="font-headline text-headline-lg text-success tabular-nums" data-design-text-token="headline-lg">92%</span>
+          </article>
+          <article class="bg-surface-card border border-border-primary rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-text-secondary" data-design-text-token="label-md">Workout History</span>
+            <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">16 / 20</span>
+          </article>
+          <article class="bg-surface-card border border-border-primary rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-text-secondary" data-design-text-token="label-md">Wardrobe Usage</span>
+            <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">78%</span>
+          </article>
+        </section>
+
+        <!-- Personal Goals & Private Progress Photos -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <section class="lg:col-span-7 bg-surface-card border border-border-primary rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Personal Goals</h2>
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex justify-between"><span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Rotate 85% of wardrobe this quarter</span><span class="font-label text-label-md text-accent tabular-nums" data-design-text-token="label-md">78%</span></div>
+                <div class="w-full h-1.5 rounded-full bg-surface-elevated"><div class="h-full w-[78%] rounded-full bg-accent"></div></div>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex justify-between"><span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">30-day AM &amp; PM skincare streak</span><span class="font-label text-label-md text-success tabular-nums" data-design-text-token="label-md">24 / 30 days</span></div>
+                <div class="w-full h-1.5 rounded-full bg-surface-elevated"><div class="h-full w-[80%] rounded-full bg-success"></div></div>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex justify-between"><span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">4 strength sessions per week</span><span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">4 / 4 this week</span></div>
+                <div class="w-full h-1.5 rounded-full bg-surface-elevated"><div class="h-full w-full rounded-full bg-primary"></div></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="lg:col-span-5 bg-surface-card border border-border-primary rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Private Progress Log</h2>
+              <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-text-secondary" data-design-text-token="label-md"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock</span>Private</span>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <div class="rounded-md overflow-hidden border border-border-primary bg-surface-secondary">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBVrTLyAs8ACDXZ4vWQn-605dTZeKZHZemzHmWDbGiRlkVSJejRf5Ou2JTCLAuTvsus4Plyek7Ppnun3fpyNquLG19SJTMF6SsU0eCfGszuAPDIvH5M7xTjOfGyJDlGthb-CRMx8zJM6lJJQd2lZErdAHfVv7vsLFKS-rMA7hIe_OOwUJyOcyJsPcEgu5qyoPsrPixX1ZfC0XjnbaX3zpvI33pBeV-caV-s9rLncdZodOT4_SboX6Bb3Y17hhn4RM0wIw" alt="Dec 01 Check-in" class="w-full h-36 object-cover">
+                <div class="p-gutter-xs"><span class="font-label text-label-md text-text-secondary tabular-nums" data-design-text-token="label-md">Dec 01</span></div>
+              </div>
+              <div class="rounded-md overflow-hidden border border-border-primary bg-surface-secondary">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAgvKOSMP8F7sWtxOpTdaKdppFF0i4rUitiRK9VUHFtfM-xyl6qUpyQraNE-0rB0ZclFaQ6m0Xcc4Bws8q_f9xRtZvCCHguc-1oi3Ab_pi9uI72iqm0LPaLx-MDh6Iu9q9j21xVs6SFxOvoORJJP3k-m-BsCqiEuj7ZVHUgODVMKNAn7AO45dfjnNXcQe8BOKlbYL5zrTKi2McUocn8n18B4eq6IDfBCarRuLfvuZl1ZttRngCx--pixjBnFEy4SVLX" alt="Dec 15 Check-in" class="w-full h-36 object-cover">
+                <div class="p-gutter-xs"><span class="font-label text-label-md text-accent tabular-nums" data-design-text-token="label-md">Dec 15</span></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+
+</body></html>
