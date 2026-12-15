@@ -1,6 +1,6 @@
 # PersonalOS
 
-PersonalOS is a wardrobe-first styling and personal routine companion for adults in India. This responsive web app follows the dark charcoal, warm-gold design system from the supplied Stitch screens and adapts its navigation and flows for Android-sized screens.
+PersonalOS is a wardrobe-first styling and personal routine companion for adults in India. Its screens now load the supplied Stitch HTML directly, preserving the reference copy, typography, colors, spacing, and component layouts. Desktop screens load on wide displays; supplied Android screens load on narrow displays where available.
 
 ## Included experiences
 
@@ -15,7 +15,8 @@ PersonalOS is a wardrobe-first styling and personal routine companion for adults
 - Atelier AI assistant
 - Smart Shopping backed only by a verified product catalog
 - Profile, privacy, and account settings
-- Responsive Android layouts and installable PWA shell
+- Original Stitch screen set in `public/stitch-reference/stitch_personalos_luxury_ai_stylist/`
+- Installable PWA shell using the supplied Android-sized screens
 
 ## Run locally
 
