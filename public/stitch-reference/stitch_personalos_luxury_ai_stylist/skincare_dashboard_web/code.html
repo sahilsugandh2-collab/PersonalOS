@@ -1,0 +1,344 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Skincare — PersonalOS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#F5F5F5',
+        'on-primary': '#080808',
+        'secondary': '#202020',
+        'on-secondary': '#F5F5F5',
+        'accent': '#C5A46D',
+        'on-accent': '#080808',
+        'surface': '#080808',
+        'on-surface': '#F5F5F5',
+        'surface-secondary': '#101010',
+        'on-surface-secondary': '#F5F5F5',
+        'surface-card': '#171717',
+        'on-surface-card': '#F5F5F5',
+        'surface-elevated': '#202020',
+        'on-surface-elevated': '#F5F5F5',
+        'border-primary': '#292929',
+        'border-secondary': '#383838',
+        'text-secondary': '#A1A1A1',
+        'text-muted': '#707070',
+        'success': '#8AA88A',
+        'on-success': '#080808',
+        'warning': '#D6AD70',
+        'on-warning': '#080808',
+        'error': '#C87878',
+        'on-error': '#080808',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-editorial': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-editorial-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-overline': ['11px', { lineHeight: '16px', letterSpacing: '1.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@500;600;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Fixed Left Sidebar (250px) -->
+    <aside class="w-[250px] shrink-0 min-h-[1024px] bg-surface-secondary border-r border-border-primary flex flex-col justify-between py-gutter-lg px-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="px-gutter-sm flex flex-col gap-gutter-xs">
+          <span class="font-headline text-headline-sm tracking-widest text-on-surface" data-design-text-token="headline-sm">PERSONALOS</span>
+          <span class="font-label text-label-overline uppercase text-accent" data-design-text-token="label-overline">YOUR PERSONAL AI</span>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-label text-label-overline uppercase text-text-secondary" data-design-text-token="label-overline">OVERVIEW</span>
+            <a href="#dashboard" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">space_dashboard</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Dashboard</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-label text-label-overline uppercase text-text-secondary" data-design-text-token="label-overline">STYLE</span>
+            <a href="#ai-stylist" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">AI Stylist</span>
+            </a>
+            <a href="#wardrobe" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">checkroom</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">My Wardrobe</span>
+            </a>
+            <a href="#outfit-planner" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_today</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Outfit Planner</span>
+            </a>
+            <a href="#colour-analysis" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">palette</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Colour Analysis</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-label text-label-overline uppercase text-text-secondary" data-design-text-token="label-overline">GROOMING</span>
+            <a href="#hair-beard" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">face</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Hair &amp; Beard</span>
+            </a>
+            <a href="#skincare" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm bg-surface-elevated text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-accent" aria-hidden="true">water_drop</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Skincare</span>
+              </span>
+              <span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+            </a>
+            <a href="#haircare" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">spa</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Haircare</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-label text-label-overline uppercase text-text-secondary" data-design-text-token="label-overline">LIFESTYLE</span>
+            <a href="#fitness" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fitness_center</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Fitness</span>
+            </a>
+            <a href="#shopping" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Shopping</span>
+            </a>
+            <a href="#progress" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Progress Tracker</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-label text-label-overline uppercase text-text-secondary" data-design-text-token="label-overline">INTELLIGENCE</span>
+            <a href="#ai-assistant" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat_bubble_outline</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">AI Assistant</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs pt-gutter-md border-t border-border-primary">
+        <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+        </a>
+        <a href="#help" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:text-on-surface hover:bg-surface-card transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help_outline</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Help</span>
+        </a>
+        <a href="#profile" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm mt-gutter-xs rounded-md bg-surface-card border border-border-primary hover:border-border-secondary transition-colors duration-state-change ease-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6pQHs9NO5a9UwjrsNTlQmoaE_MW0M_fK--eAQFeOFgGzn2_XeLryvkaV3Wkaa_05T9nHOq1ecbcaup8g-CfthiaDvX0Bhie3x-GQQ42J68Lx6IyXMkpwcbCCKVBGAWzTOqDjz0E66JqWrvN6DzJtwy_LFmG5SMm_8JfdsfmjJOXAcpJ94qFTL2bRNZ-uybW8OM5Puaspm44-d7voya5Z0demcJ5OOMFXZwlDq0QAgiHMJX-8U" alt="Arjun Mehta" class="w-8 h-8 rounded-full object-cover shrink-0">
+          <div class="flex flex-col">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Arjun Mehta</span>
+            <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Atelier Member</span>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-16 px-page-margin border-b border-border-primary bg-surface flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+        <div class="flex items-center gap-gutter-md">
+          <span class="font-label text-label-md text-text-secondary tabular-nums" data-design-text-token="label-md">Tue, Dec 15 · Mumbai · 24°C Clear</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Search wardrobe and looks" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card text-on-surface-card border border-border-primary hover:border-border-secondary hover:bg-surface-elevated">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+          </button>
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm h-10 px-gutter-md rounded-md bg-secondary text-on-secondary border border-border-primary font-label text-label-lg hover:border-border-secondary hover:bg-surface-card">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Add Item</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-page-margin flex flex-col gap-gutter-xl max-w-[1160px] w-full mx-auto">
+        <!-- Header & Skin Profile -->
+        <section class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-overline uppercase text-accent" data-design-text-token="label-overline">DAILY RITUAL</span>
+            <h1 class="font-display text-display-editorial text-on-surface" data-design-text-token="display-editorial">My Skincare</h1>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-card border border-border-primary font-label text-label-md text-on-surface" data-design-text-token="label-md">Combination · Balanced Hydration</span>
+            <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-card border border-border-primary font-label text-label-md text-success tabular-nums" data-design-text-token="label-md">12-Day Streak</span>
+          </div>
+        </section>
+
+        <!-- AM & PM Vertical Routine Timeline -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <section class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">AM &amp; PM Routine Timeline</h2>
+              <span class="font-label text-label-md text-text-secondary tabular-nums" data-design-text-token="label-md">Reminders: 7:30 AM · 10:15 PM</span>
+            </div>
+
+            <!-- AM Block -->
+            <div class="bg-surface-card border border-border-primary rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between border-b border-border-primary pb-gutter-sm">
+                <span class="font-label text-label-overline uppercase text-accent" data-design-text-token="label-overline">MORNING · AM</span>
+                <span class="font-label text-label-md text-warning tabular-nums" data-design-text-token="label-md">2 / 3 Completed</span>
+              </div>
+              <div class="flex flex-col gap-gutter-md border-l border-border-secondary pl-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex flex-col">
+                    <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">1. Botanical Gel Cleanser</span>
+                    <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Massage 30s with lukewarm water</span>
+                  </div>
+                  <span class="font-label text-label-md text-success" data-design-text-token="label-md">Done</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex flex-col">
+                    <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">2. Hyaluronic Barrier Serum</span>
+                    <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">3 drops on damp skin</span>
+                  </div>
+                  <span class="font-label text-label-md text-success" data-design-text-token="label-md">Done</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex flex-col">
+                    <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">3. Invisible Matte SPF 50</span>
+                    <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Two-finger measure, 15 min pre-sun</span>
+                  </div>
+                  <button type="button" class="h-8 px-gutter-sm rounded-sm bg-primary text-on-primary font-label text-label-md">
+                    <span data-design-text-token="label-md">Mark Done</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- PM Block -->
+            <div class="bg-surface-card border border-border-primary rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between border-b border-border-primary pb-gutter-sm">
+                <span class="font-label text-label-overline uppercase text-text-secondary" data-design-text-token="label-overline">EVENING · PM</span>
+                <span class="font-label text-label-md text-text-secondary" data-design-text-token="label-md">Scheduled 10:15 PM</span>
+              </div>
+              <div class="flex flex-col gap-gutter-md border-l border-border-secondary pl-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex flex-col">
+                    <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">1. Botanical Gel Cleanser</span>
+                    <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Remove city pollution &amp; SPF</span>
+                  </div>
+                  <span class="font-label text-label-md text-text-secondary" data-design-text-token="label-md">Queued</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex flex-col">
+                    <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">2. Niacinamide &amp; Ceramide Cream</span>
+                    <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Thin even layer before sleep</span>
+                  </div>
+                  <span class="font-label text-label-md text-text-secondary" data-design-text-token="label-md">Queued</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Products Shelf -->
+          <section class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Active Shelf</h2>
+            <div class="flex flex-col gap-gutter-sm">
+              <article class="bg-surface-card border border-border-primary rounded-lg p-gutter-md flex items-center gap-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA_rUgrull0_GhPnDA7xheLWJEc6a8DITwj7jQiPCzQsuK53qpgH7GuYoaB1POWU6GjqFyS5vB7_SaIDErmn0W0obv3DRMae9RuKMO-j9yQtd8tJiAA2oqwPUNAvA2AyKwT3AZaOaNNvpWPx_o3a5T0eHEgHDf63QGfkJDldnwGjq6g3plxfB74Z5T_wQk9krXSOHDQM_7O05nxBQ6eSYSv5WCgMQMbjN8iVbDSHrGn2P-aZvdhk38W4vSM" alt="Botanical Gel Cleanser" class="w-20 h-20 rounded-md object-cover shrink-0 bg-surface-secondary">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-overline uppercase text-accent" data-design-text-token="label-overline">CLEANSER</span>
+                  <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Aesop Fabulous Face Cleanser</h3>
+                  <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Low-foam olive-derived gel · AM &amp; PM</span>
+                </div>
+              </article>
+
+              <article class="bg-surface-card border border-border-primary rounded-lg p-gutter-md flex items-center gap-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCX-IjtzG0CEyz5KNKapRgq6WBrDdx7ebUdIOfu4N2TCRklGncBLO58k2idZEZA6MusMLrn1Yiaw0TdXQ6FHnvaRbBvoh1DuwRI7B8mRkQnLaNxhyoLylAHxjuF5aiAdpgnhipaD2YrSMeL9p_IEI8zILLRNI1s-J6is44bdxkcjY-VDsbN4mD_U4ZqfPSqRD3bf1Y2QvvB6vzVq5dwsJ2kKAiu4dx4shA9VqNf9OvbEW3e-ZLBxyk" alt="Hyaluronic Serum" class="w-20 h-20 rounded-md object-cover shrink-0 bg-surface-secondary">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-overline uppercase text-text-secondary" data-design-text-token="label-overline">HYDRATION</span>
+                  <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">B5 Hyaluronic Concentrate</h3>
+                  <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Locks moisture without shine · AM</span>
+                </div>
+              </article>
+
+              <article class="bg-surface-card border border-border-primary rounded-lg p-gutter-md flex items-center gap-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAYsTcBeu6E75xT8Y6Lc8uVdupgkrcAxXaMkX4aZfQNuCISqWQI3L--jPpX_oXUZnKjBePCZ35FtwJ0u0KpXrOyQl-8bhEEK7EXnvymt8ZwcHRTVGscHKi3GPA7UYQKnj50N-xt0QUohTUaCK-VgD1yuj4hGsrkGJKUVfkRGYbs8pEKk_alTWONYanZV94tUkQyO438KWQ7UGm5K2E5qk_mq7wzmssdi00ct43nUNW343VZ8dYm" alt="Invisible Matte SPF 50" class="w-20 h-20 rounded-md object-cover shrink-0 bg-surface-secondary">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-overline uppercase text-text-secondary" data-design-text-token="label-overline">PROTECTION</span>
+                  <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Invisible Matte Fluid SPF 50</h3>
+                  <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Zero white cast finish · AM</span>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+
+</body></html>
