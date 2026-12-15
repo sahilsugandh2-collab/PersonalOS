@@ -1,7 +1,7 @@
 import { openai } from '@ai-sdk/openai'
 import { generateText, Output } from 'ai'
 import { Router } from 'express'
-import rateLimit from 'express-rate-limit'
+import { rateLimit } from 'express-rate-limit'
 import { z } from 'zod'
 import { requireUser, sendDbError, userRequest } from '../supabase.js'
 import { recommendationRequestSchema } from '../validation.js'
