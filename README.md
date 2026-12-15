@@ -1,6 +1,21 @@
 # PersonalOS
 
-A wardrobe-first personal styling app for adults in India. It starts with a user’s own closet, builds occasion-based outfits, and can pair looks with currently verified catalog items.
+PersonalOS is a wardrobe-first styling and personal routine companion for adults in India. This responsive web app follows the dark charcoal, warm-gold design system from the supplied Stitch screens and adapts its navigation and flows for Android-sized screens.
+
+## Included experiences
+
+- Dashboard and optional first-run profile onboarding
+- Email sign-up and sign-in with Supabase Auth
+- Digital wardrobe with manual entry, photo upload, and AI-suggested item details
+- Occasion-led AI outfit suggestions using the user's own wardrobe
+- Outfit planner and saved looks
+- Self-guided personal colour notes, hair and beard inspiration
+- User-managed skincare and haircare routines
+- Self-reported fitness/activity log and monthly progress check-ins
+- Atelier AI assistant
+- Smart Shopping backed only by a verified product catalog
+- Profile, privacy, and account settings
+- Responsive Android layouts and installable PWA shell
 
 ## Run locally
 
@@ -12,38 +27,40 @@ Copy-Item .env.example .env
 pnpm dev
 ```
 
-The Vite frontend runs at `http://localhost:5173`; the Express API runs at `http://localhost:3001`. `pnpm build` type-checks both apps and builds the web frontend.
+The web app runs at `http://localhost:5173` and Express API at `http://localhost:3001`. `pnpm build` type-checks client and server, then creates the web build. Android users can install the PWA from a compatible browser; this repository does not yet contain a signed native APK.
 
 ## Configure Supabase
 
-1. Create or resume a Supabase project. The project currently linked to this workspace is paused; this repository does not resume or modify it automatically.
-2. Copy the project URL and publishable key into `.env` as `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`.
-3. Apply `supabase/migrations/20261215000000_personalos_core.sql` in the Supabase SQL editor or with the Supabase CLI.
-4. Enable the sign-in providers you intend to support under Supabase Auth.
+1. Use the Supabase project URL and publishable key in `.env` for both server and browser variables. The `VITE_` values are public by design.
+2. Apply `supabase/migrations/20261215000000_personalos_core.sql` in the target project's SQL editor or via Supabase CLI.
+3. Enable the desired email/auth providers in Supabase Auth.
 
-The migration creates profiles, monthly profile check-ins, wardrobe entries, saved looks, and a verified product catalog. It enables row-level security, scopes personal data to the signed-in user, and creates a private `wardrobe` image bucket. Never put a Supabase secret/service-role key in the browser or commit it to Git.
+The migration creates user profiles, monthly check-ins, wardrobe items, saved looks, workspace records, a verified product catalog, and a private wardrobe image bucket. User tables have row-level security policies that scope access to the authenticated user. Never put a Supabase secret/service-role key in browser config or commit it.
 
 ## Configure AI styling
 
-Add a server-only `OPENAI_API_KEY` to `.env`. `OPENAI_MODEL` defaults to `gpt-5`; change it to a model enabled for your provider account if needed. The API uses Vercel AI SDK structured output. The styling prompt receives the user's brief, optional self-reported profile fields, and their wardrobe metadata; it can only return item IDs that belong to that wardrobe. It does not analyze body photos or diagnose skin/hair conditions.
+Add a server-only `OPENAI_API_KEY` to `.env`. `OPENAI_MODEL` defaults to `gpt-5`; set another model available to your provider account as needed. AI routes use the Vercel AI SDK. Closet photo analysis describes the visible clothing item, not the person wearing it. Outfit suggestions use optional self-reported profile details and wardrobe metadata; they do not infer body or health information from photos.
 
-## API
+## API routes
 
-Protected routes expect `Authorization: Bearer <Supabase access token>` from the signed-in user's session.
+Protected routes expect `Authorization: Bearer <Supabase access token>`.
 
 | Method | Route | Purpose |
 | --- | --- | --- |
 | GET | `/api/health` | API health |
-| GET, PUT | `/api/profile` | Read or update the current user's profile |
-| GET, POST | `/api/profile/check-ins` | Read or add a monthly profile snapshot |
-| GET, POST, DELETE | `/api/wardrobe` | List, add, or remove wardrobe pieces; photo upload is private |
-| GET, POST, DELETE | `/api/looks` | List, save, or remove looks |
-| POST | `/api/stylist/recommendation` | Generate an outfit and match verified catalog products |
-| GET | `/api/products` | Search active products verified in the last 30 days |
+| GET, PUT | `/api/profile` | Read or update the signed-in user's profile |
+| GET, POST | `/api/profile/check-ins` | Read or add monthly profile snapshots |
+| GET, POST, DELETE | `/api/wardrobe` | Read, add, or remove clothing; photos are private |
+| POST | `/api/wardrobe/analyze` | Suggest editable details from a clothing photo |
+| GET, POST, DELETE | `/api/looks` | Read, save, or delete looks |
+| POST | `/api/stylist/recommendation` | Suggest a closet-based outfit and verified catalog matches |
+| POST | `/api/assistant` | Ask Atelier a personal style/routine question |
+| GET | `/api/products` | Search catalog items verified within the last 30 days |
+| GET, POST, DELETE | `/api/workspace/:kind` | Store routines, colour notes, fitness, progress, and settings |
 
-The product catalog has no client write permissions. Products must be added by a trusted catalog import/admin workflow and refreshed with accurate INR prices, links, and verification dates. The app returns no invented retailer, price, or product data.
+Product catalog writes are not exposed to clients. A trusted administrator/import must add current items, INR prices, retailer links, and verification dates. Without verified rows, Smart Shopping shows an empty state rather than invented product details.
 
-## Current integration status
+## Current runtime requirements
 
-The backend and schema are ready for configuration, but the present React screens still use browser-local storage and are not yet wired to Supabase Auth or these API routes. Once project credentials are configured, the next implementation step is connecting sign-up/sign-in and migrating the frontend state to the API.
+The frontend supports device-local use and syncs to Supabase when a user signs in. AI generation requires a valid `OPENAI_API_KEY`. The target Supabase project's migration must be applied before its profile, wardrobe, look, and workspace routes can store data.
 
